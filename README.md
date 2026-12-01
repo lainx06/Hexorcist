@@ -8,7 +8,7 @@ Hexorcist checks small ATmega328P programs before they go on a board. It runs a 
 Eight AI-written crossing programs all passed the rule that cars and walkers never get a green together. Checked against a second rule, all eight briefly lit WALK and DONT_WALK together, for 73 to 78 CPU cycles. See [AI chat sketches](#ai-chat-sketches).
 
 - **Live app:** https://lainx06.github.io/Hexorcist/
-- **Demo video (under 3 minutes):** https://youtu.be/E7V-CQe4AIc
+- **Demo video (under 3 minutes):** https://youtu.be/rQ0yr-o7VSQ
 - **Judges: a five-minute tour:** [docs/JUDGES.md](docs/JUDGES.md)
 - **Kiro checks its own work with it:** before Kiro can mark a spec task done through its task tool, a hook requires a recorded HELD for the current compiled program. See [Kiro hooks](#kiro-hooks).
 - Kiroween 2026 entry, Frankenstein category.
