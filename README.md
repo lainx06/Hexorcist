@@ -148,6 +148,10 @@ Everything Kiro used is committed in [`.kiro/`](.kiro/). The longer write-up, fr
 ### Disclosure: code originally written with another AI coding assistant
 Some code was originally written with another AI coding assistant, not with Kiro: the command-line runner (`cli/`), the MCP server, the power, the hook scripts, the GitHub Action, the benchmark scripts, and a few text changes in the web app. On Nov 24, 2026, one commit (`5d54110`, "Remove code written outside Kiro; Kiro rebuilds it next") removed all of it. Kiro then rebuilt it from its own specs: `headless-runner`, `upload-samples` and `benchmark-tools`. The git history keeps the earlier versions and shows which commits that assistant made.
 Other work on this repo was also planned or drafted with that assistant: spec prompts, the steering files, drafts of the hook, agent and workflow files, review triage and acceptance checks. The author directed the project, approved every change and ran the browser checks.
+
+Design inputs: docs/design-direction.md, docs/stage-design.md and the mockup in docs/mockup/ (screenshots 01.png to 07.png and the HTML source in docs/mockup/html/) were made with the other assistant as design input before the UI specs. Kiro's specs and UI code were built from them; they are kept unchanged because the specs and src/ui/app/model/stage-copy.ts reference them.
+
+Kiro re-wrote the benchmark config and motor files on Nov 24 and again on Nov 30, 2026. Where Kiro's version is identical text to the earlier one, git blame still shows the earlier commit.
 ## Develop
 ```
 npm ci

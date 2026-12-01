@@ -11,6 +11,10 @@ On Nov 24, 2026, one commit removed all of it: `5d54110`, "Remove code written o
 The header of `headless-runner/tasks.md` says the plan was written "fresh by Kiro" and that nothing was restored from git history, an earlier branch or a stash. The git history still holds the earlier versions and shows which commits the other assistant made.
 The same assistant also planned or drafted other work on this repo: spec prompts, the steering files, drafts of the hook, agent and workflow files, review triage and acceptance checks. Those files are in this repository now.
 
+Design inputs: docs/design-direction.md, docs/stage-design.md and the mockup in docs/mockup/ (screenshots 01.png to 07.png and the HTML source in docs/mockup/html/) were made with the other assistant as design input before the UI specs. Kiro's specs and UI code were built from them; they are kept unchanged because the specs and src/ui/app/model/stage-copy.ts reference them.
+
+Kiro re-wrote the benchmark config and motor files on Nov 24 and again on Nov 30, 2026. Where Kiro's version is identical text to the earlier one, git blame still shows the earlier commit.
+
 The GIF in the README and the demo video were made outside Kiro, from recordings of the app and of Kiro. They are media, not code.
 ## At a glance
 | Kiro feature | What the repository has | Where |
