@@ -1,0 +1,1320 @@
+[
+  {
+    "runIndex": 0,
+    "runSeed": 928582484,
+    "eventList": [
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 1941921,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 1962156,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 1997013,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 2003375,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 2017558,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": 0,
+        "cycle": 9982654,
+        "gremlinId": "masher"
+      }
+    ],
+    "skipped": [],
+    "appliedInputs": [
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 1941921,
+        "gremlinId": "bouncer",
+        "appliedCycle": 1941922
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 1962156,
+        "gremlinId": "bouncer",
+        "appliedCycle": 1962158
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 1997013,
+        "gremlinId": "bouncer",
+        "appliedCycle": 1997013
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 2003375,
+        "gremlinId": "bouncer",
+        "appliedCycle": 2003375
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 2017558,
+        "gremlinId": "bouncer",
+        "appliedCycle": 2017558
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": 0,
+        "cycle": 9982654,
+        "gremlinId": "masher",
+        "appliedCycle": 9982654
+      }
+    ],
+    "outputEvents": [
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "MOTOR_OPEN",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "LAMP",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": 0,
+        "cycle": 424
+      },
+      {
+        "signal": "MOTOR_OPEN",
+        "value": 0,
+        "cycle": 491
+      },
+      {
+        "signal": "LAMP",
+        "value": 0,
+        "cycle": 558
+      },
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": 1,
+        "cycle": 1942352
+      },
+      {
+        "signal": "LAMP",
+        "value": 1,
+        "cycle": 1942449
+      },
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": 0,
+        "cycle": 6734457
+      },
+      {
+        "signal": "LAMP",
+        "value": 0,
+        "cycle": 6734640
+      }
+    ],
+    "diagnostics": [],
+    "cannotCheck": [],
+    "violation": null,
+    "endCycle": 10000001
+  },
+  {
+    "runIndex": 1,
+    "runSeed": 1385067466,
+    "eventList": [
+      {
+        "signal": "BEAM_CLEAR",
+        "value": 0,
+        "cycle": 1372710,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": "release",
+        "cycle": 1412710,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": "release",
+        "cycle": 5413129,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": 0,
+        "cycle": 5460944,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": "release",
+        "cycle": 5493741,
+        "gremlinId": "bouncer"
+      }
+    ],
+    "skipped": [],
+    "appliedInputs": [
+      {
+        "signal": "BEAM_CLEAR",
+        "value": 0,
+        "cycle": 1372710,
+        "gremlinId": "masher",
+        "appliedCycle": 1372710
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": "release",
+        "cycle": 1412710,
+        "gremlinId": "masher",
+        "appliedCycle": 1412710
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": "release",
+        "cycle": 5413129,
+        "gremlinId": "bouncer",
+        "appliedCycle": 5413129
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": 0,
+        "cycle": 5460944,
+        "gremlinId": "bouncer",
+        "appliedCycle": 5460945
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": "release",
+        "cycle": 5493741,
+        "gremlinId": "bouncer",
+        "appliedCycle": 5493741
+      }
+    ],
+    "outputEvents": [
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "MOTOR_OPEN",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "LAMP",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": 0,
+        "cycle": 424
+      },
+      {
+        "signal": "MOTOR_OPEN",
+        "value": 0,
+        "cycle": 491
+      },
+      {
+        "signal": "LAMP",
+        "value": 0,
+        "cycle": 558
+      },
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": 1,
+        "cycle": 4801462
+      },
+      {
+        "signal": "LAMP",
+        "value": 1,
+        "cycle": 4801559
+      },
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": 0,
+        "cycle": 5604008
+      },
+      {
+        "signal": "MOTOR_OPEN",
+        "value": 1,
+        "cycle": 5604183
+      },
+      {
+        "signal": "MOTOR_OPEN",
+        "value": 0,
+        "cycle": 8815372
+      },
+      {
+        "signal": "LAMP",
+        "value": 0,
+        "cycle": 8815470
+      }
+    ],
+    "diagnostics": [],
+    "cannotCheck": [],
+    "violation": null,
+    "endCycle": 10000000
+  },
+  {
+    "runIndex": 2,
+    "runSeed": 1854566771,
+    "eventList": [
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 1578470,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 1612615,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 1644705,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 1673926,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 9684984,
+        "gremlinId": "masher"
+      }
+    ],
+    "skipped": [],
+    "appliedInputs": [
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 1578470,
+        "gremlinId": "bouncer",
+        "appliedCycle": 1578470
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 1612615,
+        "gremlinId": "bouncer",
+        "appliedCycle": 1612615
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 1644705,
+        "gremlinId": "bouncer",
+        "appliedCycle": 1644705
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 1673926,
+        "gremlinId": "bouncer",
+        "appliedCycle": 1673926
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 9684984,
+        "gremlinId": "masher",
+        "appliedCycle": 9684986
+      }
+    ],
+    "outputEvents": [
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "MOTOR_OPEN",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "LAMP",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": 0,
+        "cycle": 424
+      },
+      {
+        "signal": "MOTOR_OPEN",
+        "value": 0,
+        "cycle": 491
+      },
+      {
+        "signal": "LAMP",
+        "value": 0,
+        "cycle": 558
+      },
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": 1,
+        "cycle": 1613142
+      },
+      {
+        "signal": "LAMP",
+        "value": 1,
+        "cycle": 1613239
+      },
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": 0,
+        "cycle": 6406857
+      },
+      {
+        "signal": "LAMP",
+        "value": 0,
+        "cycle": 6407040
+      }
+    ],
+    "diagnostics": [],
+    "cannotCheck": [],
+    "violation": null,
+    "endCycle": 10000001
+  },
+  {
+    "runIndex": 3,
+    "runSeed": 331631044,
+    "eventList": [
+      {
+        "signal": "BEAM_CLEAR",
+        "value": 0,
+        "cycle": 108341,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": "release",
+        "cycle": 115909,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": 0,
+        "cycle": 162868,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": "release",
+        "cycle": 203309,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": 0,
+        "cycle": 3710659,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": "release",
+        "cycle": 3750659,
+        "gremlinId": "masher"
+      }
+    ],
+    "skipped": [],
+    "appliedInputs": [
+      {
+        "signal": "BEAM_CLEAR",
+        "value": 0,
+        "cycle": 108341,
+        "gremlinId": "bouncer",
+        "appliedCycle": 108341
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": "release",
+        "cycle": 115909,
+        "gremlinId": "bouncer",
+        "appliedCycle": 115909
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": 0,
+        "cycle": 162868,
+        "gremlinId": "bouncer",
+        "appliedCycle": 162868
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": "release",
+        "cycle": 203309,
+        "gremlinId": "bouncer",
+        "appliedCycle": 203309
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": 0,
+        "cycle": 3710659,
+        "gremlinId": "masher",
+        "appliedCycle": 3710659
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": "release",
+        "cycle": 3750659,
+        "gremlinId": "masher",
+        "appliedCycle": 3750659
+      }
+    ],
+    "outputEvents": [
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "MOTOR_OPEN",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "LAMP",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": 0,
+        "cycle": 424
+      },
+      {
+        "signal": "MOTOR_OPEN",
+        "value": 0,
+        "cycle": 491
+      },
+      {
+        "signal": "LAMP",
+        "value": 0,
+        "cycle": 558
+      },
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": 1,
+        "cycle": 4801295
+      },
+      {
+        "signal": "LAMP",
+        "value": 1,
+        "cycle": 4801392
+      },
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": 0,
+        "cycle": 9601680
+      },
+      {
+        "signal": "LAMP",
+        "value": 0,
+        "cycle": 9601863
+      }
+    ],
+    "diagnostics": [],
+    "cannotCheck": [],
+    "violation": null,
+    "endCycle": 10000000
+  },
+  {
+    "runIndex": 4,
+    "runSeed": 1978311752,
+    "eventList": [
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 1635691,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 1927861,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 2026992,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 2029940,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 2039273,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 2220032,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 2820090,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 3420148,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 4135540,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 4850932,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 5288698,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 5726465,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 6164231,
+        "gremlinId": "masher"
+      }
+    ],
+    "skipped": [],
+    "appliedInputs": [
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 1635691,
+        "gremlinId": "masher",
+        "appliedCycle": 1635691
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 1927861,
+        "gremlinId": "masher",
+        "appliedCycle": 1927861
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 2026992,
+        "gremlinId": "bouncer",
+        "appliedCycle": 2026992
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 2029940,
+        "gremlinId": "bouncer",
+        "appliedCycle": 2029941
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 2039273,
+        "gremlinId": "bouncer",
+        "appliedCycle": 2039274
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 2220032,
+        "gremlinId": "masher",
+        "appliedCycle": 2220032
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 2820090,
+        "gremlinId": "masher",
+        "appliedCycle": 2820091
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 3420148,
+        "gremlinId": "masher",
+        "appliedCycle": 3420148
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 4135540,
+        "gremlinId": "masher",
+        "appliedCycle": 4135541
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 4850932,
+        "gremlinId": "masher",
+        "appliedCycle": 4850932
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 5288698,
+        "gremlinId": "masher",
+        "appliedCycle": 5288699
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 5726465,
+        "gremlinId": "masher",
+        "appliedCycle": 5726465
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 6164231,
+        "gremlinId": "masher",
+        "appliedCycle": 6164231
+      }
+    ],
+    "outputEvents": [
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "MOTOR_OPEN",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "LAMP",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": 0,
+        "cycle": 424
+      },
+      {
+        "signal": "MOTOR_OPEN",
+        "value": 0,
+        "cycle": 491
+      },
+      {
+        "signal": "LAMP",
+        "value": 0,
+        "cycle": 558
+      },
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": 1,
+        "cycle": 1636238
+      },
+      {
+        "signal": "LAMP",
+        "value": 1,
+        "cycle": 1636335
+      },
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": 0,
+        "cycle": 6423283
+      },
+      {
+        "signal": "LAMP",
+        "value": 0,
+        "cycle": 6423466
+      }
+    ],
+    "diagnostics": [],
+    "cannotCheck": [],
+    "violation": null,
+    "endCycle": 10000000
+  },
+  {
+    "runIndex": 5,
+    "runSeed": 3425830336,
+    "eventList": [
+      {
+        "signal": "BEAM_CLEAR",
+        "value": "release",
+        "cycle": 4876453,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": 0,
+        "cycle": 4905653,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": 0,
+        "cycle": 5374638,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": "release",
+        "cycle": 6548809,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": 0,
+        "cycle": 7722980,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": "release",
+        "cycle": 8897151,
+        "gremlinId": "masher"
+      }
+    ],
+    "skipped": [],
+    "appliedInputs": [
+      {
+        "signal": "BEAM_CLEAR",
+        "value": "release",
+        "cycle": 4876453,
+        "gremlinId": "bouncer",
+        "appliedCycle": 4876453
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": 0,
+        "cycle": 4905653,
+        "gremlinId": "bouncer",
+        "appliedCycle": 4905654
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": 0,
+        "cycle": 5374638,
+        "gremlinId": "masher",
+        "appliedCycle": 5374638
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": "release",
+        "cycle": 6548809,
+        "gremlinId": "masher",
+        "appliedCycle": 6548809
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": 0,
+        "cycle": 7722980,
+        "gremlinId": "masher",
+        "appliedCycle": 7722981
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": "release",
+        "cycle": 8897151,
+        "gremlinId": "masher",
+        "appliedCycle": 8897151
+      }
+    ],
+    "outputEvents": [
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "MOTOR_OPEN",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "LAMP",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": 0,
+        "cycle": 424
+      },
+      {
+        "signal": "MOTOR_OPEN",
+        "value": 0,
+        "cycle": 491
+      },
+      {
+        "signal": "LAMP",
+        "value": 0,
+        "cycle": 558
+      },
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": 1,
+        "cycle": 4801312
+      },
+      {
+        "signal": "LAMP",
+        "value": 1,
+        "cycle": 4801409
+      },
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": 0,
+        "cycle": 5063301
+      },
+      {
+        "signal": "MOTOR_OPEN",
+        "value": 1,
+        "cycle": 5063476
+      },
+      {
+        "signal": "MOTOR_OPEN",
+        "value": 0,
+        "cycle": 8258374
+      },
+      {
+        "signal": "LAMP",
+        "value": 0,
+        "cycle": 8258472
+      }
+    ],
+    "diagnostics": [],
+    "cannotCheck": [],
+    "violation": null,
+    "endCycle": 10000000
+  },
+  {
+    "runIndex": 6,
+    "runSeed": 2045564060,
+    "eventList": [
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 1536179,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 1580438,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 1592201,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 1608752,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 1622818,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 3854213,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 4865375,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 5876537,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 6284835,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 6693134,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 7161625,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 7630116,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 8781501,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 9932886,
+        "gremlinId": "masher"
+      }
+    ],
+    "skipped": [],
+    "appliedInputs": [
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 1536179,
+        "gremlinId": "bouncer",
+        "appliedCycle": 1536179
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 1580438,
+        "gremlinId": "bouncer",
+        "appliedCycle": 1580439
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 1592201,
+        "gremlinId": "bouncer",
+        "appliedCycle": 1592201
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 1608752,
+        "gremlinId": "bouncer",
+        "appliedCycle": 1608752
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 1622818,
+        "gremlinId": "bouncer",
+        "appliedCycle": 1622818
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 3854213,
+        "gremlinId": "masher",
+        "appliedCycle": 3854214
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 4865375,
+        "gremlinId": "masher",
+        "appliedCycle": 4865375
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 5876537,
+        "gremlinId": "masher",
+        "appliedCycle": 5876537
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 6284835,
+        "gremlinId": "masher",
+        "appliedCycle": 6284835
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 6693134,
+        "gremlinId": "masher",
+        "appliedCycle": 6693134
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 7161625,
+        "gremlinId": "masher",
+        "appliedCycle": 7161625
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 7630116,
+        "gremlinId": "masher",
+        "appliedCycle": 7630116
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 8781501,
+        "gremlinId": "masher",
+        "appliedCycle": 8781501
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 9932886,
+        "gremlinId": "masher",
+        "appliedCycle": 9932888
+      }
+    ],
+    "outputEvents": [
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "MOTOR_OPEN",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "LAMP",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": 0,
+        "cycle": 424
+      },
+      {
+        "signal": "MOTOR_OPEN",
+        "value": 0,
+        "cycle": 491
+      },
+      {
+        "signal": "LAMP",
+        "value": 0,
+        "cycle": 558
+      },
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": 1,
+        "cycle": 1536762
+      },
+      {
+        "signal": "LAMP",
+        "value": 1,
+        "cycle": 1536859
+      },
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": 0,
+        "cycle": 6324957
+      },
+      {
+        "signal": "LAMP",
+        "value": 0,
+        "cycle": 6325140
+      }
+    ],
+    "diagnostics": [],
+    "cannotCheck": [],
+    "violation": null,
+    "endCycle": 10000000
+  },
+  {
+    "runIndex": 7,
+    "runSeed": 2348603285,
+    "eventList": [
+      {
+        "signal": "BEAM_CLEAR",
+        "value": 0,
+        "cycle": 5448100,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": "release",
+        "cycle": 5476645,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": 0,
+        "cycle": 5514418,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": "release",
+        "cycle": 5519797,
+        "gremlinId": "bouncer"
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 7626984,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "CLOSE",
+        "value": "release",
+        "cycle": 8498349,
+        "gremlinId": "masher"
+      },
+      {
+        "signal": "CLOSE",
+        "value": 0,
+        "cycle": 9369714,
+        "gremlinId": "masher"
+      }
+    ],
+    "skipped": [],
+    "appliedInputs": [
+      {
+        "signal": "BEAM_CLEAR",
+        "value": 0,
+        "cycle": 5448100,
+        "gremlinId": "bouncer",
+        "appliedCycle": 5448101
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": "release",
+        "cycle": 5476645,
+        "gremlinId": "bouncer",
+        "appliedCycle": 5476645
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": 0,
+        "cycle": 5514418,
+        "gremlinId": "bouncer",
+        "appliedCycle": 5514418
+      },
+      {
+        "signal": "BEAM_CLEAR",
+        "value": "release",
+        "cycle": 5519797,
+        "gremlinId": "bouncer",
+        "appliedCycle": 5519797
+      }
+    ],
+    "outputEvents": [
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "MOTOR_OPEN",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "LAMP",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": 0,
+        "cycle": 424
+      },
+      {
+        "signal": "MOTOR_OPEN",
+        "value": 0,
+        "cycle": 491
+      },
+      {
+        "signal": "LAMP",
+        "value": 0,
+        "cycle": 558
+      },
+      {
+        "signal": "MOTOR_CLOSE",
+        "value": 1,
+        "cycle": 4801312
+      },
+      {
+        "signal": "LAMP",
+        "value": 1,
+        "cycle": 4801409
+      }
+    ],
+    "diagnostics": [],
+    "cannotCheck": [],
+    "violation": {
+      "rule": "Within 20 ms after BEAM_CLEAR is 0 becomes true, MOTOR_CLOSE is 0 must be true.",
+      "cycle": 5768101
+    },
+    "endCycle": 5839797
+  }
+]

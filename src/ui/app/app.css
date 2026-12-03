@@ -3569,6 +3569,41 @@ button:disabled {
   display: none;
 }
 
+/* ---------- Serial Output Panel ---------- */
+.serial-output-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.serial-output-heading {
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.serial-output-pre {
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+  color: var(--text-2);
+  background: var(--surface-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  /* Wrap long lines; never widen the container. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  /* Show about 8 lines before scrolling. */
+  max-height: calc(1.5em * 8 + var(--s-2) * 2);
+  overflow-y: auto;
+}
+
 /* A free band under the art for the state badge and "Stopped at the break": 48 units of the 830-unit
    scene, so the badges never cover the art. */
 .scene-frame.is-fix {

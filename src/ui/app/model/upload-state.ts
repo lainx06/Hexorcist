@@ -7,10 +7,18 @@ import { SAMPLE_FIELDS, sampleProgram, sampleRows, sampleRuleText } from "../dat
 import {
   CHAT_SKETCH_FIELDS,
   CHAT_SKETCH_RULE_TEXT,
+  SERIAL_LAG_FIELDS,
+  SERIAL_LAG_FIXED_FIELDS,
+  SERIAL_LAG_FIXED_RULE_TEXT,
+  SERIAL_LAG_RULE_TEXT,
   UNJUDGEABLE_FIELDS,
   UNJUDGEABLE_RULE_TEXT,
   chatSketchProgram,
   chatSketchRows,
+  serialLagFixedProgram,
+  serialLagFixedRows,
+  serialLagProgram,
+  serialLagRows,
   unjudgeableProgram,
   unjudgeableRows,
 } from "../data/upload-samples-extra";
@@ -184,6 +192,24 @@ export function loadUnjudgeableSample(s: UploadState): SampleLoadResult {
     rows: unjudgeableRows,
     ruleText: UNJUDGEABLE_RULE_TEXT,
     fields: UNJUDGEABLE_FIELDS,
+  });
+}
+
+export function loadSerialLagSample(s: UploadState): SampleLoadResult {
+  return loadExtraSample(s, {
+    program: serialLagProgram,
+    rows: serialLagRows,
+    ruleText: SERIAL_LAG_RULE_TEXT,
+    fields: SERIAL_LAG_FIELDS,
+  });
+}
+
+export function loadSerialLagFixedSample(s: UploadState): SampleLoadResult {
+  return loadExtraSample(s, {
+    program: serialLagFixedProgram,
+    rows: serialLagFixedRows,
+    ruleText: SERIAL_LAG_FIXED_RULE_TEXT,
+    fields: SERIAL_LAG_FIXED_FIELDS,
   });
 }
 // Pin_Table

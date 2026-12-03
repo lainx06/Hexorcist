@@ -1,0 +1,142 @@
+{
+  "toolVersion": "0.0.0",
+  "verdict": "BROKE",
+  "seed": 20261101,
+  "runs": 24,
+  "gremlins": [
+    "masher"
+  ],
+  "rules": [
+    "all of (CAR_GREEN is 1, WALK is 1) must never happen."
+  ],
+  "try": 4,
+  "movesBefore": 8,
+  "movesAfter": 3,
+  "fingerprint": "47078989121ebc1d",
+  "violation": {
+    "rule": "all of (CAR_GREEN is 1, WALK is 1) must never happen.",
+    "cycle": 15647543
+  },
+  "reducedList": [
+    {
+      "signal": "REQUEST",
+      "value": 0,
+      "cycle": 8449937,
+      "gremlinId": "masher"
+    },
+    {
+      "signal": "REQUEST",
+      "value": "release",
+      "cycle": 9496850,
+      "gremlinId": "masher"
+    },
+    {
+      "signal": "REQUEST",
+      "value": 0,
+      "cycle": 10543764,
+      "gremlinId": "masher"
+    }
+  ],
+  "outputEdges": [
+    {
+      "signal": "CAR_GREEN",
+      "value": "input",
+      "cycle": 0
+    },
+    {
+      "signal": "CAR_YELLOW",
+      "value": "input",
+      "cycle": 0
+    },
+    {
+      "signal": "CAR_RED",
+      "value": "input",
+      "cycle": 0
+    },
+    {
+      "signal": "WALK",
+      "value": "input",
+      "cycle": 0
+    },
+    {
+      "signal": "DONT_WALK",
+      "value": "input",
+      "cycle": 0
+    },
+    {
+      "signal": "CAR_GREEN",
+      "value": 0,
+      "cycle": 393
+    },
+    {
+      "signal": "CAR_YELLOW",
+      "value": 0,
+      "cycle": 460
+    },
+    {
+      "signal": "CAR_RED",
+      "value": 0,
+      "cycle": 527
+    },
+    {
+      "signal": "WALK",
+      "value": 0,
+      "cycle": 594
+    },
+    {
+      "signal": "DONT_WALK",
+      "value": 0,
+      "cycle": 661
+    },
+    {
+      "signal": "DONT_WALK",
+      "value": 1,
+      "cycle": 906
+    },
+    {
+      "signal": "CAR_GREEN",
+      "value": 1,
+      "cycle": 1249
+    },
+    {
+      "signal": "CAR_GREEN",
+      "value": 0,
+      "cycle": 8450148
+    },
+    {
+      "signal": "CAR_YELLOW",
+      "value": 1,
+      "cycle": 8450414
+    },
+    {
+      "signal": "CAR_YELLOW",
+      "value": 0,
+      "cycle": 10846910
+    },
+    {
+      "signal": "CAR_RED",
+      "value": 1,
+      "cycle": 10847100
+    },
+    {
+      "signal": "DONT_WALK",
+      "value": 0,
+      "cycle": 13730477
+    },
+    {
+      "signal": "WALK",
+      "value": 1,
+      "cycle": 13730568
+    },
+    {
+      "signal": "CAR_RED",
+      "value": 0,
+      "cycle": 15647442
+    },
+    {
+      "signal": "CAR_GREEN",
+      "value": 1,
+      "cycle": 15647515
+    }
+  ]
+}

@@ -4,39 +4,34 @@ import { describe, expect, it } from "vitest";
 import fc from "fast-check";
 import { BANNED_WORDS } from "../copy-rules";
 import { PeripheralRecorder, UNMODELLED_PERIPHERALS, isUseAccess, peripheralReason, unmodelledRegisters } from "../peripherals";
-
-const IDS = ["USART0", "SPI", "TWI", "EEPROM", "WDT", "AC", "DIDR0", "ASSR", "GTCCR", "PRR", "SMCR", "CLKPR", "MCUCR", "MCUSR", "SPMCSR", "OSCCAL"];
+const IDS = ["SPI", "TWI", "EEPROM", "WDT", "AC", "DIDR0", "ASSR", "GTCCR", "PRR", "SMCR", "CLKPR", "MCUCR", "MCUSR", "SPMCSR", "OSCCAL"];
 // Modelled by avr8js through the GPIO ports: EICRA, EIMSK, EIFR, PCICR, PCIFR, PCMSK0-2.
 const MODELLED_INTERRUPT_ADDRS = [0x69, 0x3d, 0x3c, 0x68, 0x3b, 0x6b, 0x6c, 0x6d];
-
 describe("Peripheral_Table", () => {
-  it("lists rows U1-U16 in table order with distinct ids and addresses", () => {
+  it("lists rows U1-U15 in table order with distinct ids and addresses", () => {
     expect(UNMODELLED_PERIPHERALS.map((r) => r.id)).toStrictEqual(IDS);
     const addrs = unmodelledRegisters().map((r) => r.addr);
     expect(new Set(addrs).size).toBe(addrs.length);
     for (const a of MODELLED_INTERRUPT_ADDRS) expect(addrs).not.toContain(a);
   });
-
-  it("classes the start-up write UCSR0B = 0 as keeping the serial port off", () => {
-    const ucsr0b = unmodelledRegisters().find((r) => r.name === "UCSR0B")!;
-    expect(ucsr0b.addr).toBe(0xc1);
-    expect(isUseAccess(ucsr0b, "write", 0x00)).toBe(false);
-    expect(isUseAccess(ucsr0b, "write", 0x18)).toBe(true); // RXEN0 | TXEN0
-    expect(isUseAccess(ucsr0b, "read", 0x00)).toBe(true);
+  it("classes the start-up write SPCR = 0 as keeping SPI off", () => {
+    const spcr = unmodelledRegisters().find((r) => r.name === "SPCR")!;
+    expect(spcr.addr).toBe(0x4c);
+    expect(isUseAccess(spcr, "write", 0x00)).toBe(false);  // disable-write
+    expect(isUseAccess(spcr, "write", 0x40)).toBe(true);   // SPE bit set: use-access
+    expect(isUseAccess(spcr, "read", 0x00)).toBe(true);    // any read: use-access
   });
-
-  it("gives the exact USART0 and EEPROM reasons", () => {
-    expect(peripheralReason("USART0")).toBe(
-      "The program uses the serial port (USART0), which this emulator setup does not model, so the rule cannot be checked.",
-    );
+  it("gives the exact EEPROM and SPI reasons", () => {
     expect(peripheralReason("EEPROM")).toBe(
       "The program uses the data EEPROM (EEPROM), which this emulator setup does not model, so the rule cannot be checked.",
+    );
+    expect(peripheralReason("SPI")).toBe(
+      "The program uses the SPI bus (SPI), which this emulator setup does not model, so the rule cannot be checked.",
     );
     expect(peripheralReason("SMCR")).toBe(
       "The program uses the sleep mode control register (SMCR), which this emulator setup does not model, so the rule cannot be checked.",
     );
   });
-
   it("keeps every reason within 200 UTF-16 units and free of banned words", () => {
     for (const r of UNMODELLED_PERIPHERALS) {
       const s = peripheralReason(r.id);
@@ -45,7 +40,6 @@ describe("Peripheral_Table", () => {
       for (const w of BANNED_WORDS) expect(new RegExp(`(?<![\\w-])${w}(?![\\w-])`, "i").test(s), `${r.id}: ${w}`).toBe(false);
     }
   });
-
   it("names the register in the id of every single-register row", () => {
     for (const r of UNMODELLED_PERIPHERALS.slice(6)) {
       expect(r.registers.length).toBe(1);
@@ -53,24 +47,22 @@ describe("Peripheral_Table", () => {
     }
   });
 });
-
 describe("PeripheralRecorder", () => {
   it("keeps the earliest use per peripheral and ignores disable writes and other addresses", () => {
     const rec = new PeripheralRecorder();
-    rec.access(0xc1, "write", 0x00, 10); // UCSR0B = 0: off
+    rec.access(0x4c, "write", 0x00, 10); // SPCR = 0: off (disable-write)
     rec.access(0x25, "write", 0xff, 11); // PORTB: not listed
     rec.access(0x69, "write", 0x01, 12); // EICRA: modelled
-    rec.access(0xc0, "write", 0x02, 20); // UCSR0A: use
-    rec.access(0xc6, "write", 0x41, 30); // UDR0: same peripheral, later
+    rec.access(0x4c, "write", 0x40, 20); // SPCR = 0x40 (SPE): use
+    rec.access(0x4e, "write", 0x41, 30); // SPDR: same peripheral, later
     rec.access(0x3f, "read", 0x00, 40); // EECR: use
     expect(rec.take()).toStrictEqual([
-      { peripheral: "USART0", register: "UCSR0A", cycle: 20, access: "write" },
+      { peripheral: "SPI", register: "SPCR", cycle: 20, access: "write" },
       { peripheral: "EEPROM", register: "EECR", cycle: 40, access: "read" },
     ]);
-    rec.access(0xc6, "read", 0, 50);
+    rec.access(0x4e, "read", 0, 50);
     expect(rec.take()).toStrictEqual([]);
   });
-
   // Feature: honest-verdicts, Property 1 and 2: the classifier and the recorder against a model.
   it("Property 1 and 2: every access is use or disable; the recorder matches a model", () => {
     const regs = unmodelledRegisters();

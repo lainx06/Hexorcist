@@ -59,7 +59,7 @@ describe("Requirement 9.4: fixed builds", () => {
 });
 
 describe("Requirement 9.5: serial_hello", () => {
-  it("exits 2 with a reason that names the serial port", { timeout: T }, () => {
+  it("exits 0 with HELD (USART0 is now modelled)", { timeout: T }, () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "hexorcist-acc-"));
     try {
       const pins = path.join(dir, "pins.json");
@@ -82,10 +82,9 @@ describe("Requirement 9.5: serial_hello", () => {
         "--json",
       ]);
       expect(r.err, "stderr").toBe("");
-      expect(r.code, `exit code; stdout: ${r.out}`).toBe(2);
-      const o = JSON.parse(r.out) as { verdict: string; reason: string };
-      expect(o.verdict).toBe("COULDN'T TELL");
-      expect(o.reason.toLowerCase(), `reason: ${o.reason}`).toContain("serial port");
+      expect(r.code, `exit code; stdout: ${r.out}`).toBe(0);
+      const o = JSON.parse(r.out) as { verdict: string };
+      expect(o.verdict).toBe("HELD");
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }

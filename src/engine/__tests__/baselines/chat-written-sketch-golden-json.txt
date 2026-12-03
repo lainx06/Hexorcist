@@ -1,0 +1,120 @@
+{
+  "toolVersion": "0.0.0",
+  "verdict": "BROKE",
+  "seed": 20261101,
+  "runs": 24,
+  "gremlins": [
+    "masher"
+  ],
+  "rules": [
+    "all of (WALK is 1, DONT_WALK is 1) must never happen."
+  ],
+  "try": 1,
+  "movesBefore": 8,
+  "movesAfter": 1,
+  "fingerprint": "a535ab6ae6984890",
+  "violation": {
+    "rule": "all of (WALK is 1, DONT_WALK is 1) must never happen.",
+    "cycle": 15844161
+  },
+  "reducedList": [
+    {
+      "signal": "REQUEST",
+      "value": 0,
+      "cycle": 12327765,
+      "gremlinId": "masher"
+    }
+  ],
+  "outputEdges": [
+    {
+      "signal": "CAR_GREEN",
+      "value": "input",
+      "cycle": 0
+    },
+    {
+      "signal": "CAR_YELLOW",
+      "value": "input",
+      "cycle": 0
+    },
+    {
+      "signal": "CAR_RED",
+      "value": "input",
+      "cycle": 0
+    },
+    {
+      "signal": "WALK",
+      "value": "input",
+      "cycle": 0
+    },
+    {
+      "signal": "DONT_WALK",
+      "value": "input",
+      "cycle": 0
+    },
+    {
+      "signal": "CAR_GREEN",
+      "value": 0,
+      "cycle": 363
+    },
+    {
+      "signal": "CAR_YELLOW",
+      "value": 0,
+      "cycle": 430
+    },
+    {
+      "signal": "CAR_RED",
+      "value": 0,
+      "cycle": 497
+    },
+    {
+      "signal": "WALK",
+      "value": 0,
+      "cycle": 564
+    },
+    {
+      "signal": "DONT_WALK",
+      "value": 0,
+      "cycle": 631
+    },
+    {
+      "signal": "CAR_GREEN",
+      "value": 1,
+      "cycle": 745
+    },
+    {
+      "signal": "DONT_WALK",
+      "value": 1,
+      "cycle": 1108
+    },
+    {
+      "signal": "CAR_GREEN",
+      "value": 0,
+      "cycle": 12648987
+    },
+    {
+      "signal": "CAR_YELLOW",
+      "value": 1,
+      "cycle": 12649078
+    },
+    {
+      "signal": "CAR_YELLOW",
+      "value": 0,
+      "cycle": 15041128
+    },
+    {
+      "signal": "CAR_RED",
+      "value": 1,
+      "cycle": 15041231
+    },
+    {
+      "signal": "WALK",
+      "value": 1,
+      "cycle": 15844219
+    },
+    {
+      "signal": "DONT_WALK",
+      "value": 0,
+      "cycle": 15844297
+    }
+  ]
+}

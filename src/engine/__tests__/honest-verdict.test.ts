@@ -5,11 +5,9 @@ import fc from "fast-check";
 import { computeVerdict } from "../verdict";
 import type { VerdictInput } from "../verdict";
 import type { PeripheralDiagnostic, RunResult } from "../types";
-
 const RULE = "LED is 1 must never last 2000 ms or longer.";
-const SERIAL = "The program uses the serial port (USART0), which this emulator setup does not model, so the rule cannot be checked.";
 const EEPROM = "The program uses the data EEPROM (EEPROM), which this emulator setup does not model, so the rule cannot be checked.";
-
+const SPI = "The program uses the SPI bus (SPI), which this emulator setup does not model, so the rule cannot be checked.";
 function run(runIndex: number, violationCycle: number | null, uses: PeripheralDiagnostic[] = []): RunResult {
   const r: RunResult = {
     runIndex,
@@ -26,62 +24,52 @@ function run(runIndex: number, violationCycle: number | null, uses: PeripheralDi
   if (uses.length > 0) r.peripheralUses = uses;
   return r;
 }
-
-const use = (peripheral: string, cycle: number, register = "UCSR0A"): PeripheralDiagnostic => ({ peripheral, register, cycle, access: "write" });
-
+const use = (peripheral: string, cycle: number, register = "EECR"): PeripheralDiagnostic => ({ peripheral, register, cycle, access: "write" });
 function input(runs: RunResult[], requestedRuns = runs.length): VerdictInput {
   return { requestedRuns, runs, finished: true, unmappedSignals: [], unsupportedPeripherals: [] };
 }
-
 function strip(i: VerdictInput): VerdictInput {
   return { ...i, runs: i.runs.map((r) => { const { peripheralUses: _p, ...rest } = r; return rest; }) };
 }
-
 describe("verdict precedence with peripheral uses", () => {
   it("(a) a use one cycle after the violation keeps BROKE, deep-equal to the verdict without uses", () => {
-    const i = input([run(0, null), run(1, 4_000_000, [use("USART0", 4_000_001)])], 4);
+    const i = input([run(0, null), run(1, 4_000_000, [use("EEPROM", 4_000_001)])], 4);
     const v = computeVerdict(i);
     expect(v?.verdict).toBe("BROKE");
     expect(v).toStrictEqual(computeVerdict(strip(i)));
   });
-
   it("(b) a use in another Run does not change BROKE", () => {
-    const i = input([run(0, null, [use("USART0", 300)]), run(1, 4_000_000)], 4);
+    const i = input([run(0, null, [use("EEPROM", 300)]), run(1, 4_000_000)], 4);
     const v = computeVerdict(i);
     expect(v?.verdict).toBe("BROKE");
     expect(v).toStrictEqual(computeVerdict(strip(i)));
   });
-
   it("(c) a use at the violation cycle gives COULDN'T TELL", () => {
-    const v = computeVerdict(input([run(0, 4_000_000, [use("USART0", 4_000_000)])], 1));
-    expect(v).toStrictEqual({ verdict: "COULDN'T TELL", reason: SERIAL });
+    const v = computeVerdict(input([run(0, 4_000_000, [use("EEPROM", 4_000_000)])], 1));
+    expect(v).toStrictEqual({ verdict: "COULDN'T TELL", reason: EEPROM });
   });
-
   it("(d) with no violation, any use in any Run gives COULDN'T TELL, never HELD", () => {
     const i = input([run(0, null), run(1, null, [use("EEPROM", 900, "EECR")])]);
     expect(computeVerdict(strip(i))?.verdict).toBe("HELD");
     expect(computeVerdict(i)).toStrictEqual({ verdict: "COULDN'T TELL", reason: EEPROM });
   });
-
   it("orders reasons by earliest use, then table order, and keeps today's parts after them", () => {
-    const runs = [run(0, null, [use("EEPROM", 50, "EECR"), use("USART0", 50)]), run(1, null, [use("USART0", 10)])];
+    const runs = [run(0, null, [use("EEPROM", 50, "EECR"), use("SPI", 50, "SPCR")]), run(1, null, [use("SPI", 10, "SPCR")])];
     runs[0].cannotCheck = [{ rule: RULE, reason: "input BTN was read while floating" }];
     const v = computeVerdict(input(runs, 3));
     expect(v).toStrictEqual({
       verdict: "COULDN'T TELL",
-      reason: `${SERIAL}; ${EEPROM}`.slice(0, 200),
+      reason: `${SPI}; ${EEPROM}`.slice(0, 200),
     });
-    const one = computeVerdict(input([run(0, null, [use("USART0", 10)])], 3));
-    expect(one).toStrictEqual({ verdict: "COULDN'T TELL", reason: `${SERIAL}; Only 1 of 3 runs completed` });
+    const one = computeVerdict(input([run(0, null, [use("EEPROM", 10, "EECR")])], 3));
+    expect(one).toStrictEqual({ verdict: "COULDN'T TELL", reason: `${EEPROM}; Only 1 of 3 runs completed` });
   });
-
   it("returns null for an unfinished Campaign whatever the uses", () => {
-    expect(computeVerdict({ ...input([run(0, null, [use("USART0", 1)])]), finished: false })).toBeNull();
+    expect(computeVerdict({ ...input([run(0, null, [use("EEPROM", 1)])]), finished: false })).toBeNull();
   });
-
   // Feature: honest-verdicts, Property 4 and 5: peripheral use decides COULDN'T TELL, nothing else changes.
   it("Property 4 and 5: blocking uses give COULDN'T TELL led by their reasons; otherwise the verdict is unchanged", () => {
-    const ids = ["USART0", "EEPROM", "SPI", "CLKPR", "NOT_A_ROW"];
+    const ids = ["EEPROM", "SPI", "CLKPR", "NOT_A_ROW", "TWI"];
     const arbRun = fc.record({
       violation: fc.option(fc.integer({ min: 1, max: 1_000_000 }), { nil: null }),
       uses: fc.array(fc.record({ id: fc.constantFrom(...ids), at: fc.constantFrom("before", "at", "after1", "after", "any") , n: fc.integer({ min: 0, max: 1_000_000 }) }), { maxLength: 3 }),
@@ -118,16 +106,16 @@ describe("verdict precedence with peripheral uses", () => {
         expect(reason.length).toBeLessThanOrEqual(200);
         let leadId = blocking[0].peripheral;
         let leadCycle = blocking[0].cycle;
-        const tableRow: Record<string, number> = { USART0: 0, SPI: 1, EEPROM: 3, CLKPR: 11, NOT_A_ROW: 99 };
+        const tableRow: Record<string, number> = { SPI: 0, TWI: 1, EEPROM: 2, CLKPR: 10, NOT_A_ROW: 99 };
         for (const d of blocking) {
-          const rank = (x: string) => tableRow[x];
+          const rank = (x: string) => tableRow[x] ?? 99;
           if (d.cycle < leadCycle || (d.cycle === leadCycle && rank(d.peripheral) < rank(leadId))) {
             leadId = d.peripheral;
             leadCycle = d.cycle;
           }
         }
-        const plain: Record<string, string> = { USART0: "serial port", EEPROM: "data EEPROM", SPI: "SPI bus", CLKPR: "clock prescaler register", NOT_A_ROW: "NOT_A_ROW" };
-        expect(reason.startsWith(`The program uses the ${plain[leadId]} (${leadId}), which this emulator setup does not model, so the rule cannot be checked.`)).toBe(true);
+        const plain: Record<string, string> = { EEPROM: "data EEPROM", SPI: "SPI bus", TWI: "two-wire bus", CLKPR: "clock prescaler register", NOT_A_ROW: "NOT_A_ROW" };
+        expect(reason.startsWith(`The program uses the ${plain[leadId] ?? leadId} (${leadId}), which this emulator setup does not model, so the rule cannot be checked.`)).toBe(true);
       }),
       { seed: 20261116, numRuns: 400 },
     );

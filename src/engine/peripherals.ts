@@ -27,14 +27,6 @@ function row(id: string, plainName: string, registers: PeripheralRegister[]): Pe
 
 /** Table order is the tie order of the Reason. Addresses and masks: design.md, from iom328p.h. */
 export const UNMODELLED_PERIPHERALS: readonly PeripheralRow[] = Object.freeze([
-  row("USART0", "serial port", [
-    { name: "UCSR0A", addr: 0xc0 },
-    { name: "UCSR0B", addr: 0xc1, disableMask: 0xf8 },
-    { name: "UCSR0C", addr: 0xc2 },
-    { name: "UBRR0L", addr: 0xc4 },
-    { name: "UBRR0H", addr: 0xc5 },
-    { name: "UDR0", addr: 0xc6 },
-  ]),
   row("SPI", "SPI bus", [
     { name: "SPCR", addr: 0x4c, disableMask: 0xc0 },
     { name: "SPSR", addr: 0x4d },

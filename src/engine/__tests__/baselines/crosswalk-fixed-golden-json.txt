@@ -1,0 +1,14 @@
+{
+  "toolVersion": "0.0.0",
+  "verdict": "HELD",
+  "seed": 20261101,
+  "runs": 24,
+  "gremlins": [
+    "masher"
+  ],
+  "rules": [
+    "all of (CAR_GREEN is 1, WALK is 1) must never happen."
+  ],
+  "n": 24,
+  "text": "No violation found in 24 emulated runs of this gremlin set. Not a proof."
+}

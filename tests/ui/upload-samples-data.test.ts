@@ -20,12 +20,10 @@ import {
 import { sampleRows } from "../../src/ui/app/data/upload-sample";
 import { friendlyLabel } from "../../src/ui/app/model/labels";
 import { importPinMap } from "../../src/ui/app/model/pin-map-file";
-
 const ROOT = resolve(__dirname, "..", "..");
 const CHAT_HEX_PATH = join(ROOT, "exorcism-demo", "benchmark", "round2", "chatgpt-high.hex");
-const SERIAL_HEX_PATH = join(ROOT, "fixtures", "serial_hello", "build", "serial_hello.ino.hex");
-const SERIAL_PINS_PATH = join(ROOT, "fixtures", "serial_hello", "pins.json");
-
+const EEPROM_HEX_PATH = join(ROOT, "fixtures", "eeprom_boot", "build", "eeprom_boot.ino.hex");
+const EEPROM_PINS_PATH = join(ROOT, "fixtures", "eeprom_boot", "pins.json");
 describe("Chat_Sketch_Sample data (Requirements 2.1, 2.2, 2.3, 2.5, 2.6)", () => {
   it("bundled HEX equals the file on disk byte for byte", () => {
     const disk = readFileSync(CHAT_HEX_PATH);
@@ -34,14 +32,12 @@ describe("Chat_Sketch_Sample data (Requirements 2.1, 2.2, 2.3, 2.5, 2.6)", () =>
     expect(Buffer.from(p.text, "utf8").equals(disk)).toBe(true);
     expect(p.bytes).toBe(disk.length);
   });
-
   it("has the exact file name, rule text and fields", () => {
     expect(chatSketchProgram().name).toBe("chat-written-crossing.hex");
     expect(CHAT_SKETCH_HEX_NAME).toBe("chat-written-crossing.hex");
     expect(CHAT_SKETCH_RULE_TEXT).toBe("all of (WALK is 1, DONT_WALK is 1) must never happen.");
     expect(CHAT_SKETCH_FIELDS).toEqual({ runs: "24", seed: "20261101", runLengthMs: "1000" });
   });
-
   it("rows are the Crosswalk pin map, with ids starting at firstId", () => {
     expect(chatSketchRows(1)).toEqual(sampleRows(1));
     const rows = chatSketchRows(7);
@@ -49,25 +45,22 @@ describe("Chat_Sketch_Sample data (Requirements 2.1, 2.2, 2.3, 2.5, 2.6)", () =>
     expect(rows[0]?.id).toBe(7);
   });
 });
-
 describe("Unjudgeable_Sample data (Requirements 3.1, 3.2, 3.4, 3.6, 3.7)", () => {
   it("bundled HEX equals the file on disk byte for byte", () => {
-    const disk = readFileSync(SERIAL_HEX_PATH);
+    const disk = readFileSync(EEPROM_HEX_PATH);
     const p = unjudgeableProgram();
     expect(disk.length).toBeGreaterThan(0);
     expect(Buffer.from(p.text, "utf8").equals(disk)).toBe(true);
     expect(p.bytes).toBe(disk.length);
   });
-
   it("has the exact file name, rule text and fields", () => {
-    expect(unjudgeableProgram().name).toBe("serial_hello.ino.hex");
-    expect(UNJUDGEABLE_HEX_NAME).toBe("serial_hello.ino.hex");
+    expect(unjudgeableProgram().name).toBe("eeprom_boot.ino.hex");
+    expect(UNJUDGEABLE_HEX_NAME).toBe("eeprom_boot.ino.hex");
     expect(UNJUDGEABLE_RULE_TEXT).toBe("LED is 1 must never last 500 ms or longer.");
     expect(UNJUDGEABLE_FIELDS).toEqual({ runs: "8", seed: "20261101", runLengthMs: "1000" });
   });
-
   it("pins.json on disk has exactly the two required pins", () => {
-    const parsed: unknown = JSON.parse(readFileSync(SERIAL_PINS_PATH, "utf8"));
+    const parsed: unknown = JSON.parse(readFileSync(EEPROM_PINS_PATH, "utf8"));
     expect(parsed).toEqual({
       pins: [
         { signal: "LED", port: "B", bit: 5, direction: "output" },
@@ -75,9 +68,8 @@ describe("Unjudgeable_Sample data (Requirements 3.1, 3.2, 3.4, 3.6, 3.7)", () =>
       ],
     });
   });
-
   it("pins.json imports without error and unjudgeableRows matches the import result", () => {
-    const text = readFileSync(SERIAL_PINS_PATH, "utf8");
+    const text = readFileSync(EEPROM_PINS_PATH, "utf8");
     const r = importPinMap(text, Buffer.byteLength(text, "utf8"), 5);
     expect(r.ok).toBe(true);
     if (!r.ok) return;

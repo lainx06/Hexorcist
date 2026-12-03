@@ -83,6 +83,9 @@ function stubFactory() {
       get cycleCount() {
         return cycles;
       },
+      get serialRecord() {
+        return [];
+      },
     };
     return b;
   };

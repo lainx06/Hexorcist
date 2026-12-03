@@ -1,0 +1,83 @@
+{
+  "toolVersion": "0.0.0",
+  "verdict": "BROKE",
+  "seed": 20261102,
+  "runs": 40,
+  "gremlins": [
+    "bouncer",
+    "masher"
+  ],
+  "rules": [
+    "Within 20 ms after BEAM_CLEAR is 0 becomes true, MOTOR_CLOSE is 0 must be true."
+  ],
+  "try": 8,
+  "movesBefore": 7,
+  "movesAfter": 3,
+  "fingerprint": "616062947f71a1ae",
+  "violation": {
+    "rule": "Within 20 ms after BEAM_CLEAR is 0 becomes true, MOTOR_CLOSE is 0 must be true.",
+    "cycle": 5768101
+  },
+  "reducedList": [
+    {
+      "signal": "BEAM_CLEAR",
+      "value": 0,
+      "cycle": 5448100,
+      "gremlinId": "bouncer"
+    },
+    {
+      "signal": "BEAM_CLEAR",
+      "value": "release",
+      "cycle": 5476645,
+      "gremlinId": "bouncer"
+    },
+    {
+      "signal": "BEAM_CLEAR",
+      "value": 0,
+      "cycle": 5514418,
+      "gremlinId": "bouncer"
+    }
+  ],
+  "outputEdges": [
+    {
+      "signal": "MOTOR_CLOSE",
+      "value": "input",
+      "cycle": 0
+    },
+    {
+      "signal": "MOTOR_OPEN",
+      "value": "input",
+      "cycle": 0
+    },
+    {
+      "signal": "LAMP",
+      "value": "input",
+      "cycle": 0
+    },
+    {
+      "signal": "MOTOR_CLOSE",
+      "value": 0,
+      "cycle": 424
+    },
+    {
+      "signal": "MOTOR_OPEN",
+      "value": 0,
+      "cycle": 491
+    },
+    {
+      "signal": "LAMP",
+      "value": 0,
+      "cycle": 558
+    },
+    {
+      "signal": "MOTOR_CLOSE",
+      "value": 1,
+      "cycle": 4801312
+    },
+    {
+      "signal": "LAMP",
+      "value": 1,
+      "cycle": 4801409
+    }
+  ]
+}

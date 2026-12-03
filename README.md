@@ -30,15 +30,15 @@ The checker is deterministic: time is counted in CPU cycles, the gremlins come f
 2. Press **Unleash gremlins**.
 3. Watch the Masher gremlin press the walk button. The program breaks the rule on try 4 of 24, and Hexorcist shrinks 8 moves down to the 3 that matter.
 4. Press **See the fix work**. The same 3 moves play on the original and the fixed program side by side: the original breaks, the fixed one holds.
-5. Try **Garage door** and **I'm-alive light**, or open **Your own program**. There you can press **Try the sample**, **Try a chat-written sketch** (a crossing sketch an AI chat tool wrote) or **Try one it can't check** (a program that uses the serial port, so the answer is COULDN'T TELL).
+5. Try **Garage door** and **I'm-alive light**, or open **Your own program**. There you can press **Try the sample**, **Try a chat-written sketch** (a crossing sketch an AI chat tool wrote), **Try a serial sketch** (shows BROKE), **Try a serial sketch (fixed)** (shows HELD), or **Try one it can't check** (a program that reads from data EEPROM, so the answer is COULDN'T TELL).
 
 To run it on your machine: `npm ci`, then `npm run dev` (http://localhost:5173).
 
 ## Limits, up front
 
 - **One chip.** The ATmega328P at 16 MHz, run by [avr8js](https://github.com/wokwi/avr8js). Other clock speeds give wrong timings.
-- **What is modelled.** Digital pins on ports B, C and D, timers 0 to 2, and pull-up resistors.
-- **What is not.** `src/engine/peripherals.ts` lists 16 unmodelled entries, among them the serial port, the SPI bus, the two-wire bus, the data EEPROM, the watchdog timer and the analog comparator. A program that uses one gets COULDN'T TELL, with the part named. The same list is in the Details tab of the app.
+- **What is modelled.** Digital pins on ports B, C and D, timers 0 to 2, pull-up resistors, and the serial port transmit side (USART0). The transmit side runs at the program's baud rate; the receive side is idle (no byte is ever delivered to the program).
+- **What is not.** `src/engine/peripherals.ts` lists 15 unmodelled entries, among them the SPI bus, the two-wire bus, the data EEPROM, the watchdog timer and the analog comparator. A program that uses one gets COULDN'T TELL, with the part named. The same list is in the Details tab of the app. Note: avr8js has no transmit double buffer, so the program's transmit interrupt time adds to every byte: at 9600 baud, back-to-back bytes measured 16,706 cycles apart in this emulator versus 16,640 on the chip, about 0.4% slower.
 - **Analog pins.** The analog input path is unit-tested only. A pin table that names an analog pin is rejected on import in the upload path.
 - **HELD is not a proof.** It means no violation in the runs that were made. A different seed, other gremlins or a longer run could still find one.
 - **Time limits.** A rule's time limit that is still running when a try ends is not judged. Rules use the five sentence forms below and no others.
@@ -180,7 +180,7 @@ The benchmark README has the briefs, the commands and the full tables. It is evi
 
 Everything Kiro used is committed in [`.kiro/`](.kiro/). The longer write-up, from the files, is [docs/HOW-KIRO-BUILT-THIS.md](docs/HOW-KIRO-BUILT-THIS.md).
 
-- **17 specs** in [`.kiro/specs/`](.kiro/specs/): 15 feature specs (each with requirements, design and tasks; `exorcism-fix` has a single task) and 2 bugfix specs (`input-pullup`, `held-text`). They cover the emulator bridge, a speed change to it (`bridge-output-scan`), the gremlin engine, the rule compiler, the trace reducer, the examples, honest verdicts, four web-page specs (`bench-ui-*`), the upload samples, the headless runner and the benchmark tools.
+- **18 specs** in [`.kiro/specs/`](.kiro/specs/): 16 feature specs (each with requirements, design and tasks; `exorcism-fix` has a single task) and 2 bugfix specs (`input-pullup`, `held-text`). They cover the emulator bridge, a speed change to it (`bridge-output-scan`), the gremlin engine, the rule compiler, the trace reducer, the examples, honest verdicts, four web-page specs (`bench-ui-*`), the upload samples, the headless runner, the benchmark tools, and serial output (`serial-output`).
 - **Steering** ([`.kiro/steering/`](.kiro/steering/)): five always-on files for determinism, the exact verdict texts, scope, test rules and the banned claim words.
 - **Hooks** ([`.kiro/hooks/`](.kiro/hooks/)), five files:
   - `guard-before-task` runs `node scripts/guard.mjs` before every spec task (claim words, clock use, brand names, network use, avr8js isolation).

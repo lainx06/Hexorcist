@@ -9,7 +9,7 @@ import type { SignalLabels } from "./signal-labels";
 export const CAPABILITY_COPY = {
   title: "What Hexorcist can and can't check",
   modelledHeading: "Modelled",
-  modelled: ["digital pins on ports B, C, D", "timers 0\u20132", "the CPU at 16 MHz (assumed)"],
+  modelled: ["digital pins on ports B, C, D", "timers 0\u20132", "the CPU at 16 MHz (assumed)", "Serial port: sending (receiving is idle)"],
   notModelledHeading: "Not modelled",
   notModelledLine: "A program that uses one of these gets COULDN'T TELL, naming the part.",
   analogLine: "The analog input path is unit-tested only.",
@@ -34,7 +34,7 @@ export function notModelledList(table: readonly PeripheralRow[] = UNMODELLED_PER
 }
 
 /** Engine row ids named one by one in the Plain_View; the other rows are counted as low-level registers. */
-const PLAIN_IDS = ["USART0", "SPI", "TWI", "EEPROM", "WDT", "AC"] as const;
+const PLAIN_IDS = ["SPI", "TWI", "EEPROM", "WDT", "AC"] as const;
 
 /** Plain_View list: the named parts from the engine table, then "and N low-level registers". */
 export function notModelledPlain(table: readonly PeripheralRow[] = UNMODELLED_PERIPHERALS): string[] {

@@ -25,6 +25,8 @@ import { createHeartbeatScene } from "./scene-heartbeat";
 import { createPinLevelsScene } from "./scene-pin-levels";
 import type { PinLevelsSceneView } from "./scene-pin-levels";
 import type { DeviceId } from "./setup";
+import { createSerialOutputPanel } from "./serial-output-panel";
+import type { SerialEntry } from "../../../engine/serial-render";
 
 /** What the Scene needs to draw the broke replay. */
 export interface ShownReplay {
@@ -55,6 +57,8 @@ export interface StageView {
   setDevice(id: DeviceId): void;
   /** Upload: the Pin_Table rows the Pin_Levels_View lists; redraws it with no replay. */
   setPinRows(rows: readonly PinLevelRow[]): void;
+  /** Sets the serial record used by the Serial Output panel. Call after BROKE or HELD; pass [] when there is no serial data. */
+  setSerialRecord(record: ReadonlyArray<SerialEntry>): void;
   /** The one Player. The Fix_View takes this node as its `playerNode`, so a second player is never built. */
   playerNode: HTMLElement;
   /**
@@ -129,8 +133,9 @@ export function createStage(playback: Playback, initial: DeviceId = "crosswalk")
   const sideStatus = el("div", { class: "stage-status", "aria-live": "polite" });
   const tryLabel = el("p", { class: "scene-try-label", hidden: true });
   const sceneArea = el("div", { class: "scene-area" }, [tryLabel, sceneCard]);
-  // The Move_Strip and the Player share one panel under the Scene.
-  const replayPanel = el("div", { class: "replay-panel", hidden: true }, [strip.root, playerBar.root]);
+  // The Move_Strip and the Player share one panel under the Scene; the Serial Output panel follows.
+  const serialPanel = createSerialOutputPanel();
+  const replayPanel = el("div", { class: "replay-panel", hidden: true }, [strip.root, playerBar.root, serialPanel.node]);
   const fixSlot = el("div", { class: "stage-fix", hidden: true });
   const main = el("div", { class: "stage-main" }, [sceneArea, replayPanel, fixSlot]);
   const side = el("div", { class: "stage-aside" }, [sideStatus, aside.root, aside.actions]);
@@ -141,6 +146,7 @@ export function createStage(playback: Playback, initial: DeviceId = "crosswalk")
   let stripWanted = false;
   let scene: Scene = makeScene(initial);
   let shown: ShownReplay | null = null;
+  let serialRecord: ReadonlyArray<SerialEntry> = [];
 
   function mountScene(): void {
     setChildren(sceneCard, [scene.node]);
@@ -185,6 +191,7 @@ export function createStage(playback: Playback, initial: DeviceId = "crosswalk")
     scene.update(s.edges, s.events, cursor, opts);
     sceneCard.classList.toggle("is-broke", atBreak);
     strip.setCursor(cursor);
+    serialPanel.paint(serialRecord, cursor);
   }
 
   const offCursor = playback.onCursor((c) => drawScene(c));
@@ -299,6 +306,9 @@ export function createStage(playback: Playback, initial: DeviceId = "crosswalk")
       (scene as unknown as PinLevelsSceneView).setRows(rows);
       shown = null;
       mountScene();
+    },
+    setSerialRecord(record) {
+      serialRecord = record;
     },
     showIdle() {
       shown = null;

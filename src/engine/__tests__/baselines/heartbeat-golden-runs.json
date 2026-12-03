@@ -1,0 +1,125 @@
+[
+  {
+    "runIndex": 0,
+    "runSeed": 129780946,
+    "eventList": [
+      {
+        "signal": "PULSE",
+        "value": 0,
+        "cycle": 14266406,
+        "gremlinId": "stuck"
+      },
+      {
+        "signal": "PULSE",
+        "value": "release",
+        "cycle": 15961097,
+        "gremlinId": "stuck"
+      }
+    ],
+    "skipped": [],
+    "appliedInputs": [
+      {
+        "signal": "PULSE",
+        "value": 0,
+        "cycle": 14266406,
+        "gremlinId": "stuck",
+        "appliedCycle": 14266408
+      },
+      {
+        "signal": "PULSE",
+        "value": "release",
+        "cycle": 15961097,
+        "gremlinId": "stuck",
+        "appliedCycle": 15961097
+      }
+    ],
+    "outputEvents": [
+      {
+        "signal": "HEARTBEAT",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "HEARTBEAT",
+        "value": 0,
+        "cycle": 260
+      },
+      {
+        "signal": "HEARTBEAT",
+        "value": 1,
+        "cycle": 3211661
+      },
+      {
+        "signal": "HEARTBEAT",
+        "value": 0,
+        "cycle": 6406450
+      },
+      {
+        "signal": "HEARTBEAT",
+        "value": 1,
+        "cycle": 9601337
+      },
+      {
+        "signal": "HEARTBEAT",
+        "value": 0,
+        "cycle": 12812633
+      }
+    ],
+    "diagnostics": [],
+    "cannotCheck": [],
+    "violation": null,
+    "endCycle": 16000000
+  },
+  {
+    "runIndex": 1,
+    "runSeed": 3428140456,
+    "eventList": [
+      {
+        "signal": "PULSE",
+        "value": 0,
+        "cycle": 4733733,
+        "gremlinId": "stuck"
+      },
+      {
+        "signal": "PULSE",
+        "value": "release",
+        "cycle": 13964335,
+        "gremlinId": "stuck"
+      }
+    ],
+    "skipped": [],
+    "appliedInputs": [
+      {
+        "signal": "PULSE",
+        "value": 0,
+        "cycle": 4733733,
+        "gremlinId": "stuck",
+        "appliedCycle": 4733734
+      }
+    ],
+    "outputEvents": [
+      {
+        "signal": "HEARTBEAT",
+        "value": "input",
+        "cycle": 0
+      },
+      {
+        "signal": "HEARTBEAT",
+        "value": 0,
+        "cycle": 260
+      },
+      {
+        "signal": "HEARTBEAT",
+        "value": 1,
+        "cycle": 3211661
+      }
+    ],
+    "diagnostics": [],
+    "cannotCheck": [],
+    "violation": {
+      "rule": "HEARTBEAT is 1 must never last 600 ms or longer.",
+      "cycle": 12811661
+    },
+    "endCycle": 12893733
+  }
+]

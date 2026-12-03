@@ -74,7 +74,7 @@ describe("mcp server", () => {
     const body = JSON.parse((res.result as { content: { text: string }[] }).content[0]?.text ?? "");
     expect(body.ruleForms).toHaveLength(5);
     expect(body.gremlins).toContain("masher");
-    expect(body.unmodelledPeripherals.map((p: { id: string }) => p.id)).toContain("USART0");
+    expect(body.unmodelledPeripherals.map((p: { id: string }) => p.id)).toContain("EEPROM");
   });
 
   it("returns the right error code for each kind of bad request", () => {

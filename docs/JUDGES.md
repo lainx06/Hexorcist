@@ -8,7 +8,7 @@ Open https://lainx06.github.io/Hexorcist/. **Crosswalk** is selected.
 1. Press **Unleash gremlins**. The rule "cars and walkers must never get a green at the same time" breaks.
 2. Press **See the fix work**. The same moves play on the original and the fixed program.
 3. Press **Change setup**, then **Your own program**, then **Try a chat-written sketch**, then **Unleash gremlins**.
-4. Press **Change setup**, then **Your own program**, then **Try one it can't check**, then **Unleash gremlins**.
+4. Press **Change setup**, then **Your own program**. Press **Try a serial sketch**, then **Unleash gremlins**: BROKE, because the sketch prints a debug line on every pass at 9600 baud, the send buffer fills, and the LED misses its 10 ms deadline after a press. Press **Try a serial sketch (fixed)**, then **Unleash gremlins**: HELD (it prints only when the button changes). Press **Try one it can't check**, then **Unleash gremlins**: COULDN'T TELL, naming the data EEPROM.
 
 ## 2 minutes: a terminal
 
@@ -50,7 +50,7 @@ No violation found in 24 emulated runs of this gremlin set. Not a proof.
 
 ## 2 minutes: `.kiro/`
 
-- **17 spec folders** in [`.kiro/specs/`](../.kiro/specs/). Three specs rebuilt the code written outside Kiro: `headless-runner` (command line, GitHub Action, MCP server, hook scripts, power), `upload-samples` (web-app additions) and `benchmark-tools` (benchmark scripts).
+- **18 spec folders** in [`.kiro/specs/`](../.kiro/specs/). Three specs rebuilt the code written outside Kiro: `headless-runner` (command line, GitHub Action, MCP server, hook scripts, power), `upload-samples` (web-app additions) and `benchmark-tools` (benchmark scripts). The `serial-output` spec wired USART0 transmit modelling, added two serial-lag fixtures, and updated the CLI, MCP server and UI with serial output support. The serial port is now modelled: programs using `Serial.print` get a real verdict instead of COULDN'T TELL. The unmodelled peripheral count is 15 (not 16).
 - **5 steering files** in [`.kiro/steering/`](../.kiro/steering/): determinism, verdicts, scope-and-ip, testing, product.
 - **5 hooks** in [`.kiro/hooks/`](../.kiro/hooks/):
   - `guard-before-task` runs `node scripts/guard.mjs` before a spec task.

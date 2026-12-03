@@ -2,6 +2,7 @@
 // no random source, no network, no DOM or worker global, no dynamic import. Node can call them.
 import { createCampaign, DEFAULT_MAX_STEP_CYCLES, runEventList } from "../../../engine/campaign";
 import type { BridgeFactory } from "../../../engine/campaign";
+import { filterSerial } from "../../../engine/serial-render";
 import type { Checker, Violation } from "../../../engine/checker";
 import { EmulatorBridge, isBridgeError } from "../../../engine/emulator-bridge";
 import type { EmulatorBridgeInterface } from "../../../engine/emulator-bridge";
@@ -48,7 +49,13 @@ export interface CampaignHooks {
 }
 
 export type CampaignJobResult =
-  | { ok: true; runsCompleted: number; total: number; result: CompactCampaignResult }
+  | {
+      ok: true;
+      runsCompleted: number;
+      total: number;
+      result: CompactCampaignResult;
+      lastRunSerialRecord?: ReadonlyArray<{ byte: number; cycle: number }>;
+    }
   | { ok: false; error: JobError };
 
 export function runCampaignJob(input: CampaignJobInput, hooks: CampaignHooks = {}): CampaignJobResult {
@@ -94,7 +101,10 @@ export function runCampaignJob(input: CampaignJobInput, hooks: CampaignHooks = {
       }
       if (best !== null) result.peripheralUses = best;
     }
-    return { ok: true, runsCompleted: p.runsCompleted, total: p.total, result };
+    const lastSerial = p.runs[p.runs.length - 1]?.serialRecord;
+    const ret: Extract<CampaignJobResult, { ok: true }> = { ok: true, runsCompleted: p.runsCompleted, total: p.total, result };
+    if (lastSerial !== undefined && lastSerial.length > 0) ret.lastRunSerialRecord = lastSerial;
+    return ret;
   }
 }
 
@@ -194,7 +204,14 @@ export interface ReplayJobInput {
 }
 
 export type ReplayJobResult =
-  | { ok: true; violation: Violation | null; outputEdges: OutputEvent[]; reachedEnd: number; fingerprint: string }
+  | {
+      ok: true;
+      violation: Violation | null;
+      outputEdges: OutputEvent[];
+      reachedEnd: number;
+      fingerprint: string;
+      serialRecord?: ReadonlyArray<{ byte: number; cycle: number }>;
+    }
   | { ok: false; error: JobError };
 
 function invalid(message: string): ReplayJobResult {
@@ -302,7 +319,7 @@ function replayCore(
     const outputEdges = path.outputEvents.map((e) => ({ signal: e.signal, value: e.value, cycle: e.cycle }));
     const fp = traceFingerprint(outputEdges);
     if (typeof fp !== "string") return { ok: false, error: jobError(fp) };
-    return {
+    const replayResult: Extract<ReplayJobResult, { ok: true }> = {
       ok: true,
       violation:
         wrap !== null
@@ -314,6 +331,9 @@ function replayCore(
       reachedEnd: path.endCycle,
       fingerprint: fp,
     };
+    const filteredSerial = filterSerial(path.serialRecord ?? [], path.endCycle);
+    if (filteredSerial.length > 0) replayResult.serialRecord = filteredSerial;
+    return replayResult;
   } catch {
     return {
       ok: false,

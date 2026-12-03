@@ -14,6 +14,8 @@ export interface ProgramSectionCallbacks {
   onHexFile(file: File): void;
   onSample(): void;
   onChatSketchSample(): void;
+  onSerialLagSample(): void;
+  onSerialLagFixedSample(): void;
   onUnjudgeableSample(): void;
   onDownloadSample(): void;
   onImport(file: File): void;
@@ -53,9 +55,13 @@ export function createProgramSection(cb: ProgramSectionCallbacks): ProgramSectio
   const sample = el("button", { type: "button", class: "secondary" }, [UPLOAD_COPY.trySample]);
   const download = el("button", { type: "button", class: "secondary" }, [UPLOAD_COPY.downloadSample]);
   const chatSketch = el("button", { type: "button", class: "secondary" }, [UPLOAD_COPY.tryChatSketch]);
+  const serialLag = el("button", { type: "button", class: "secondary" }, [UPLOAD_COPY.trySerialSketch]);
+  const serialLagFixed = el("button", { type: "button", class: "secondary" }, [UPLOAD_COPY.trySerialSketchFixed]);
   const unjudgeable = el("button", { type: "button", class: "secondary" }, [UPLOAD_COPY.tryUnjudgeable]);
   sample.addEventListener("click", () => cb.onSample());
   chatSketch.addEventListener("click", () => cb.onChatSketchSample());
+  serialLag.addEventListener("click", () => cb.onSerialLagSample());
+  serialLagFixed.addEventListener("click", () => cb.onSerialLagFixedSample());
   unjudgeable.addEventListener("click", () => cb.onUnjudgeableSample());
   download.addEventListener("click", () => cb.onDownloadSample());
   const table = createPinTable({ onRemoveRow: (id) => cb.onRemoveRow(id), onEditRow: (id, p) => cb.onEditRow(id, p) });
@@ -70,7 +76,7 @@ export function createProgramSection(cb: ProgramSectionCallbacks): ProgramSectio
 
   const node = el("section", { class: "setup-section program-section", "aria-labelledby": "program-title" }, [
     el("h2", { class: "section-title", id: "program-title" }, [UPLOAD_COPY.sectionTitle]),
-    el("div", { class: "program-row" }, [hex.node, sample, chatSketch, unjudgeable, download]),
+    el("div", { class: "program-row" }, [hex.node, sample, chatSketch, serialLag, serialLagFixed, unjudgeable, download]),
     loaded,
     hexError,
     parserLine,
@@ -106,6 +112,8 @@ export function createProgramSection(cb: ProgramSectionCallbacks): ProgramSectio
       for (const l of [hex.label, imp.label]) l.classList.toggle("is-disabled", busy);
       sample.disabled = busy;
       chatSketch.disabled = busy;
+      serialLag.disabled = busy;
+      serialLagFixed.disabled = busy;
       unjudgeable.disabled = busy;
       download.disabled = busy;
       add.disabled = busy || s.rows.length >= MAX_PINS;

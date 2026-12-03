@@ -204,7 +204,7 @@ describe("Unjudgeable_Sample acceptance (Requirements 3.8, 3.9, 3.11, 3.12)", ()
     console.log(`UNJUDGEABLE reason=${reason}`);
 
     expect(verdict.verdict).toBe("COULDN'T TELL");
-    expect(reason).toContain("serial port");
+    expect(reason).toContain("data EEPROM");
     expect(verdict.verdict).not.toBe("BROKE");
     expect(verdict.verdict).not.toBe("HELD");
     expect("trace" in verdict).toBe(false);

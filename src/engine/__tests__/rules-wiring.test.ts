@@ -43,6 +43,9 @@ const stubFactory: BridgeFactory = () => {
     get cycleCount() {
       return cycles;
     },
+    get serialRecord() {
+      return [];
+    },
   };
   return b;
 };

@@ -118,6 +118,9 @@ describe('runOne examples', { timeout: 60_000 }, () => {
         get cycleCount() {
           return b.cycleCount;
         },
+        get serialRecord() {
+          return b.serialRecord;
+        },
       };
     };
     let endCycle = -1;

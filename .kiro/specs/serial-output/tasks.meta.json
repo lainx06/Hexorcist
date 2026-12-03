@@ -1,0 +1,195 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Capture golden snapshots and speed baseline on the unchanged engine": [
+      {
+        "executionId": "959cc733-be37-46f5-b239-3e998f33bd68",
+        "chatSessionId": "sess_9acac26b-be78-43ab-b125-d2f82b4aa264",
+        "timestamp": 1796248320748
+      },
+      {
+        "executionId": "959cc733-be37-46f5-b239-3e998f33bd68",
+        "chatSessionId": "sess_9acac26b-be78-43ab-b125-d2f82b4aa264",
+        "timestamp": 1796248457900
+      }
+    ],
+    "2. Add `AVRUSART` to the bridge and `serialRecord` to results": [
+      {
+        "executionId": "7b76c779-77e9-4111-b743-04c1dd96f823",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796248602237
+      },
+      {
+        "executionId": "7b76c779-77e9-4111-b743-04c1dd96f823",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796248905283
+      }
+    ],
+    "3. Remove USART0 from the unmodelled table and update capability copy": [
+      {
+        "executionId": "b4b5604e-cc6a-467e-8d00-bd45eb4b2c76",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796249020989
+      },
+      {
+        "executionId": "b4b5604e-cc6a-467e-8d00-bd45eb4b2c76",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796251043511
+      }
+    ],
+    "4. Write `usart-bridge.test.ts`": [
+      {
+        "executionId": "b4b5604e-cc6a-467e-8d00-bd45eb4b2c76",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796249023279
+      },
+      {
+        "executionId": "b4b5604e-cc6a-467e-8d00-bd45eb4b2c76",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796251045990
+      }
+    ],
+    "5. Write the determinism property test": [
+      {
+        "executionId": "b4b5604e-cc6a-467e-8d00-bd45eb4b2c76",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796249025481
+      },
+      {
+        "executionId": "b4b5604e-cc6a-467e-8d00-bd45eb4b2c76",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796251048437
+      }
+    ],
+    "6. Write `golden-serial.test.ts` and confirm it passes": [
+      {
+        "executionId": "b4b5604e-cc6a-467e-8d00-bd45eb4b2c76",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796249027839
+      },
+      {
+        "executionId": "b4b5604e-cc6a-467e-8d00-bd45eb4b2c76",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796251050821
+      }
+    ],
+    "7. Write the two serial-lag fixture sketches and build script": [
+      {
+        "executionId": "b4b5604e-cc6a-467e-8d00-bd45eb4b2c76",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796251053574
+      },
+      {
+        "executionId": "b4b5604e-cc6a-467e-8d00-bd45eb4b2c76",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796251239471
+      }
+    ],
+    "8. Write serial-lag verdict tests and rule-parse test": [
+      {
+        "executionId": "b4b5604e-cc6a-467e-8d00-bd45eb4b2c76",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796251241775
+      },
+      {
+        "executionId": "b4b5604e-cc6a-467e-8d00-bd45eb4b2c76",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796251362284
+      }
+    ],
+    "9. CHECKPOINT: full suite and serial_lag verdicts": [
+      {
+        "executionId": "b4b5604e-cc6a-467e-8d00-bd45eb4b2c76",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796251364600
+      },
+      {
+        "executionId": "b4b5604e-cc6a-467e-8d00-bd45eb4b2c76",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796252022608
+      },
+      {
+        "executionId": "b4b5604e-cc6a-467e-8d00-bd45eb4b2c76",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796254717317
+      },
+      {
+        "executionId": "b4b5604e-cc6a-467e-8d00-bd45eb4b2c76",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796255038525
+      }
+    ],
+    "10. Extend the CLI and MCP with optional serial fields": [
+      {
+        "executionId": "3ddced6f-4c05-403f-96d7-8e4fe7c8b50d",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796255767438
+      },
+      {
+        "executionId": "3ddced6f-4c05-403f-96d7-8e4fe7c8b50d",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796257496791
+      }
+    ],
+    "11. Add the two serial sample buttons to the UI": [
+      {
+        "executionId": "3ddced6f-4c05-403f-96d7-8e4fe7c8b50d",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796255769711
+      },
+      {
+        "executionId": "3ddced6f-4c05-403f-96d7-8e4fe7c8b50d",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796257499031
+      }
+    ],
+    "12. Add the Serial Output panel to the replay view": [
+      {
+        "executionId": "3ddced6f-4c05-403f-96d7-8e4fe7c8b50d",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796255772133
+      },
+      {
+        "executionId": "3ddced6f-4c05-403f-96d7-8e4fe7c8b50d",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796257501190
+      }
+    ],
+    "13. Update `honest-peripherals.test.ts` and `honest-fixtures.test.ts`": [
+      {
+        "executionId": "3ddced6f-4c05-403f-96d7-8e4fe7c8b50d",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796257503538
+      },
+      {
+        "executionId": "3ddced6f-4c05-403f-96d7-8e4fe7c8b50d",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796258860973
+      }
+    ],
+    "14. Update documentation": [
+      {
+        "executionId": "3ddced6f-4c05-403f-96d7-8e4fe7c8b50d",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796258863114
+      },
+      {
+        "executionId": "3ddced6f-4c05-403f-96d7-8e4fe7c8b50d",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796259849576
+      }
+    ],
+    "15. Final checks": [
+      {
+        "executionId": "3ddced6f-4c05-403f-96d7-8e4fe7c8b50d",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796259852187
+      },
+      {
+        "executionId": "3ddced6f-4c05-403f-96d7-8e4fe7c8b50d",
+        "chatSessionId": "sess_2ce87403-7937-4a0a-9908-a1bf434204bd",
+        "timestamp": 1796260241592
+      }
+    ]
+  }
+}

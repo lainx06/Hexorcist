@@ -130,8 +130,8 @@ describe("Program_Section buttons: order and labels (1.1)", () => {
   const row = /el\("div", \{ class: "program-row" \}, \[([^\]]*)\]\)/.exec(SECTION);
   const order = row === null ? [] : (row[1] ?? "").split(",").map((s) => s.trim());
 
-  it("the first program-row lists the five controls in the required order", () => {
-    expect(order).toEqual(["hex.node", "sample", "chatSketch", "unjudgeable", "download"]);
+  it("the first program-row lists the seven controls in the required order", () => {
+    expect(order).toEqual(["hex.node", "sample", "chatSketch", "serialLag", "serialLagFixed", "unjudgeable", "download"]);
   });
 
   it("each button is built from the required label", () => {

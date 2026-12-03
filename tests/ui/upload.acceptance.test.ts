@@ -188,7 +188,7 @@ describe("A2", () => {
 
 describe("A3", () => {
   it(
-    "fixtures/serial_hello/build/serial_hello.ino.hex with a minimal pin map gives COULDN'T TELL naming the serial port.",
+    "fixtures/serial_hello/build/serial_hello.ino.hex with a minimal pin map gives HELD (USART0 is now modelled).",
     { timeout: T },
     () => {
       const hex = read("fixtures/serial_hello/build/serial_hello.ino.hex");
@@ -206,10 +206,7 @@ describe("A3", () => {
       const req = buildCampaignRequest(s);
       if (req === null) throw new Error("no request");
       const v = runCampaign(req).result.verdict;
-      expect(v.verdict, "verdict").toBe("COULDN'T TELL");
-      const serial = UNMODELLED_PERIPHERALS.find((r) => r.id === "USART0");
-      if (serial === undefined) throw new Error("no USART0 row");
-      if (v.verdict === "COULDN'T TELL") expect(v.reason).toContain(serial.plainName);
+      expect(v.verdict, "verdict").toBe("HELD");
     },
   );
 });
