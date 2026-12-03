@@ -3,13 +3,14 @@
 
 ![Masher presses the walk button three times; the crossing light gives cars and walkers a green at the same time; Hexorcist reports BROKE.](docs/media/hexorcist-demo.gif)
 
-Hexorcist checks small ATmega328P programs before they go on a board. It runs a compiled program on a simulated chip inside your browser. You write a rule as a short sentence, in one of five set forms, pick some gremlins (small scripted pests, not AI) and let them poke the program's inputs at awkward moments. If the rule breaks, Hexorcist cuts the attack down to the few moves that matter and replays them, step by step.
+Hexorcist checks small ATmega328P programs before they go on a board. It runs a compiled program on a simulated chip inside your browser. You write a rule as a short sentence, in one of five set forms, pick some gremlins (small scripted pests, not AI) and let them poke the program's inputs at awkward moments. If the rule breaks, Hexorcist cuts the attack down to the few moves that matter and replays them, step by step. Programs that print debug text over the serial port are checked too, and the replay shows what the program had sent up to each moment.
 
 Eight AI-written crossing programs all passed the rule that cars and walkers never get a green together. Checked against a second rule, all eight briefly lit WALK and DONT_WALK together, for 73 to 78 CPU cycles. See [AI chat sketches](#ai-chat-sketches).
 
 - **Live app:** https://lainx06.github.io/Hexorcist/
-- **Demo video (under 3 minutes):** https://youtu.be/rQ0yr-o7VSQ
+- **Demo video (under 3 minutes):** https://youtu.be/mWqkc7poFCo
 - **Judges: a five-minute tour:** [docs/JUDGES.md](docs/JUDGES.md)
+- **Kiro Crew app:** [lainx06/hexorcist-crew](https://github.com/lainx06/hexorcist-crew) runs the same check from Kiro Crew, from the Command Bar or as a scheduled job.
 - **Kiro checks its own work with it:** before Kiro can mark a spec task done through its task tool, a hook requires a recorded HELD for the current compiled program. See [Kiro hooks](#kiro-hooks).
 - Kiroween 2026 entry, Frankenstein category.
 - Some of the code was originally written with another AI coding assistant, then removed and rebuilt by Kiro. See [How this was built](#how-this-was-built).
@@ -62,7 +63,7 @@ compiled .hex  ->  emulated ATmega328P (avr8js, in a Web Worker)
                                   replay: scene, move strip, signals
 ```
 
-- **Emulator:** avr8js runs the program's machine code. Only `src/engine/emulator-bridge.ts` imports it (`scripts/guard.mjs` checks that). The bridge models digital pins, timers 0 to 2 and pull-up resistors, and reports any part of the chip it doesn't model.
+- **Emulator:** avr8js runs the program's machine code. Only `src/engine/emulator-bridge.ts` imports it (`scripts/guard.mjs` checks that). The bridge models digital pins, timers 0 to 2, pull-up resistors and the serial port's transmit side (each byte is recorded with the CPU cycle it finished sending), and reports any part of the chip it doesn't model.
 - **Rules:** five sentence forms, where A and B are conditions such as `BEAM_CLEAR is 0`, `all of (A, B)` or `any of (A, B)`:
   - `A must never happen.`
   - `A must never last N ms or longer.`
@@ -83,7 +84,7 @@ compiled .hex  ->  emulated ATmega328P (avr8js, in a Web Worker)
 
 ## Headless runner
 
-The same check runs from a terminal, a GitHub Action, an MCP client and two Kiro hooks. All of them call the same worker functions as the page, so the verdict, the try number, the reduced move list and the fingerprint match what the page shows.
+The same check runs from a terminal, a GitHub Action, an MCP client and two Kiro hooks. A companion [Kiro Crew app](https://github.com/lainx06/hexorcist-crew) calls the MCP server below. All of them call the same worker functions as the page, so the verdict, the try number, the reduced move list and the fingerprint match what the page shows.
 
 ### Command line
 
@@ -97,6 +98,7 @@ npm run check -- --hex build/my.hex --pins pins.json --rules rules.txt --gremlin
 - `--hex`, `--pins` and `--rules` load your own files. Relative paths resolve against the folder you ran the command in. Do not mix them with `--example`.
 - `--gremlins` (comma-separated ids), `--runs`, `--seed` and `--run-ms` are optional. Left out, they come from the example's `meta.json`, or from the defaults the page uses for an uploaded program.
 - `--json` prints exactly one JSON object and nothing else on stdout. Two runs of the same inputs give the same bytes (a test compares two `--json` runs on one machine). CI runs on Linux only, and no test compares bytes across operating systems. It holds no timestamp, path or duration.
+- When the program sends serial bytes, BROKE and HELD JSON also carry `serialByteCount` and `serialTail` (the last 200 characters sent). For BROKE they describe the reduced replay; for HELD, the last run. A program that sends nothing gets neither key.
 
 | Exit code | Meaning |
 |---|---|
@@ -149,6 +151,15 @@ The bench (`bench/evidence.ts`, everything in one process) and the seed sweep be
 
 The app shows the speed of the emulator on your own computer in the Details tab.
 
+### Serial samples
+
+With Masher, 24 runs, 1000 ms per run and seed 20261100 (the upload defaults):
+
+- `fixtures/serial_lag` prints a 43-character debug line on every loop at 9600 baud: BROKE on try 1 of 24, 6 moves down to 1. One press, and the light comes on 21 ms after its 10 ms deadline, because the program is still waiting on the send buffer.
+- `fixtures/serial_lag_fixed` prints 3 characters only when the button changes: HELD.
+
+Both are checked by `src/engine/__tests__/serial-lag-verdict.test.ts`. Before the serial port was wired in, the engine's results for crosswalk (buggy and fixed), garage door, I'm-alive light and the chat-written sketch were saved; `golden-serial.test.ts` checks that their command-line JSON and every run are byte-identical after the change.
+
 ### Seed sweep
 
 `node scripts/seed-sweep.mjs --seeds 1-100` runs the command-line check for every example and build, with seeds 1 to 100 (600 checks in all). A run on Nov 25, 2026 (seeds 1-100, 600 checks, 15 jobs, 410.1 s):
@@ -189,13 +200,14 @@ Everything Kiro used is committed in [`.kiro/`](.kiro/). The longer write-up, fr
   - `hexorcist-check-on-stop` and `hexorcist-done-guard`, described under Headless runner.
 - **Custom agent** [`rule-skeptic`](.kiro/agents/rule-skeptic.md): read-only. It argues with a rule before you run it and opens every answer with "Advice, not a verdict."
 - **Power** ([`power/hexorcist/`](power/hexorcist/)) and **MCP server** ([`mcp/`](mcp/)), so an agent in Kiro can run the check on its own work.
+- **Kiro Crew app** in a separate repo, [lainx06/hexorcist-crew](https://github.com/lainx06/hexorcist-crew), built by Kiro IDE from its own spec: an agent, a skill, two Command Bar commands and a scheduled job, all calling this repo's MCP server.
 - **CI** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs the type check, the guard, every test and the build. `pages.yml` publishes the static site to GitHub Pages.
 
 ### Disclosure: code originally written with another AI coding assistant
 
 Some code was originally written with another AI coding assistant, not with Kiro: the command-line runner (`cli/`), the MCP server, the power, the hook scripts, the GitHub Action, the benchmark scripts, and a few text changes in the web app. On Nov 24, 2026, one commit (`5d54110`, "Remove code written outside Kiro; Kiro rebuilds it next") removed all of it. Kiro then rebuilt it from its own specs: `headless-runner`, `upload-samples` and `benchmark-tools`. The git history keeps the earlier versions and shows which commits that assistant made.
 
-Other work on this repo was also planned or drafted with that assistant: spec prompts, the steering files, drafts of the hook, agent and workflow files, review triage and acceptance checks. The author directed the project, approved every change and ran the browser checks.
+Other work on this repo was also planned or drafted with that assistant: spec prompts, the steering files, drafts of the hook, agent and workflow files, review triage and acceptance checks. The author directed the project, approved every change and ran browser checks; that assistant also ran browser checks before the `serial-output` merge. The demo video was edited with that assistant; the narration is the author's voice, cloned with ElevenLabs.
 
 Design inputs: `docs/design-direction.md`, `docs/stage-design.md` and the mockup in `docs/mockup/` (screenshots 01.png to 07.png and the HTML source in `docs/mockup/html/`) were made with the other assistant as design input before the UI specs. Kiro's specs and UI code were built from them; they are kept unchanged because the specs and `src/ui/app/model/stage-copy.ts` reference them.
 
@@ -211,6 +223,7 @@ npm run typecheck
 npm run guard         # claim words, clock use, brand names
 npm run build
 npm run examples:build   # recompile the example sketches (needs a command-line sketch compiler)
+node scripts/build-fixtures.mjs serial_lag serial_lag_fixed   # recompile the serial samples (same compiler)
 npm run bench:evidence   # regenerate docs/evidence/EVIDENCE-NUMBERS.md
 ```
 
