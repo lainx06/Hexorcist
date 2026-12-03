@@ -41,14 +41,16 @@ function handleDisplay(data: unknown): void {
   try {
     const out = runDisplayReplayJob(req);
     if (out.ok) {
-      post({
+      const displayMsg: WorkerReply = {
         kind: "replay-done",
         jobId: req.jobId,
         violation: out.violation,
         outputEdges: out.outputEdges,
         reachedEnd: out.reachedEnd,
         fingerprint: out.fingerprint,
-      });
+        ...(out.serialRecord !== undefined ? { serialRecord: out.serialRecord } : {}),
+      };
+      post(displayMsg);
     } else {
       post({ kind: "job-error", jobId: req.jobId, job: "replay", error: out.error });
     }
@@ -145,14 +147,16 @@ scope.onmessage = (ev: MessageEvent) => {
       case "replay": {
         const out = runReplayJob(req);
         if (out.ok) {
-          post({
+          const replayMsg: WorkerReply = {
             kind: "replay-done",
             jobId: req.jobId,
             violation: out.violation,
             outputEdges: out.outputEdges,
             reachedEnd: out.reachedEnd,
             fingerprint: out.fingerprint,
-          });
+            ...(out.serialRecord !== undefined ? { serialRecord: out.serialRecord } : {}),
+          };
+          post(replayMsg);
         } else {
           post({ kind: "job-error", jobId: req.jobId, job: "replay", error: out.error });
         }

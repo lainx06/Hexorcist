@@ -9,6 +9,8 @@ export const UPLOAD_COPY = {
     "Compile for an ATmega328P at 16 MHz and use the plain .hex, not the one with a bootloader. Other clock speeds give wrong timings.",
   trySample: "Try the sample",
   tryChatSketch: "Try a chat-written sketch",
+  trySerialSketch: "Try a serial sketch",
+  trySerialSketchFixed: "Try a serial sketch (fixed)",
   tryUnjudgeable: "Try one it can't check",
   sampleLoadError: "This sample slipped away and didn't load. Try loading it again.",
   downloadSample: "Download the sample",

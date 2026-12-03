@@ -176,6 +176,16 @@ const inputEvent: Schema = (v, path) => {
 };
 
 const outputEdge: Schema = obj({ signal: str, value: literal(0, 1, "input"), cycle: nat });
+
+const serialEntry: Schema = (v, path) => {
+  if (!isPlainObject(v)) throw new Fault(path, `${where(path)}: must be a plain object.`);
+  const bytePath = join(path, "byte");
+  const b = v.byte;
+  if (typeof b !== "number" || !Number.isSafeInteger(b) || b < 0 || b > 255) {
+    throw new Fault(bytePath, `${where(bytePath)}: must be an integer from 0 to 255.`);
+  }
+  return { byte: b, cycle: nat(v.cycle, join(path, "cycle")) };
+};
 const violation: Schema = obj({ rule: str, cycle: nat });
 const jobError: Schema = obj({ kind: str, message: str });
 const measure: Schema = nullable(obj({ totalCycles: nat, seconds }));
@@ -244,6 +254,24 @@ const reducerResult: Schema = obj({
   violation,
 });
 
+const replayDoneBase: Schema = obj({
+  jobId: nat,
+  violation: nullable(violation),
+  outputEdges: arr(outputEdge),
+  reachedEnd: nat,
+  fingerprint: str,
+});
+
+/** The replay-done body, with the optional serialRecord array checked when present. */
+const replayDoneBody: Schema = (v, path) => {
+  const base = replayDoneBase(v, path) as { [k: string]: JsonValue };
+  const raw = v as Record<string, unknown>;
+  if (Object.prototype.hasOwnProperty.call(raw, "serialRecord") && raw.serialRecord !== undefined) {
+    base.serialRecord = arr(serialEntry)(raw.serialRecord, join(path, "serialRecord"));
+  }
+  return base;
+};
+
 const SCHEMAS: Readonly<Record<string, Readonly<Record<string, Schema>>>> = {
   campaign: {
     jobId: nat,
@@ -286,14 +314,12 @@ const SCHEMAS: Readonly<Record<string, Readonly<Record<string, Schema>>>> = {
   },
   "reduce-progress": { jobId: nat, candidatesTried: nat, bestGremlinCount: nat, bestList: arr(inputEvent) },
   "reduce-done": { jobId: nat, result: reducerResult, measure },
-  "replay-done": {
-    jobId: nat,
-    violation: nullable(violation),
-    outputEdges: arr(outputEdge),
-    reachedEnd: nat,
-    fingerprint: str,
-  },
   "job-error": { jobId: nat, job: literal("campaign", "reduce", "replay", "message"), error: jobError },
+};
+
+/** Message kinds with body schemas that handle optional fields directly. */
+const BODY_OVERRIDES: Readonly<Record<string, Schema>> = {
+  "replay-done": replayDoneBody,
 };
 
 function convert(v: unknown, kinds: readonly string[]): JsonValue {
@@ -302,7 +328,8 @@ function convert(v: unknown, kinds: readonly string[]): JsonValue {
   if (typeof kind !== "string" || !kinds.includes(kind)) {
     throw new Fault("kind", "Field kind: is missing or names no message kind of this direction.");
   }
-  const body = obj(SCHEMAS[kind] as Record<string, Schema>)(v, "");
+  const override = BODY_OVERRIDES[kind];
+  const body = override !== undefined ? override(v, "") : obj(SCHEMAS[kind] as Record<string, Schema>)(v, "");
   return { kind, ...(body as { [k: string]: JsonValue }) };
 }
 

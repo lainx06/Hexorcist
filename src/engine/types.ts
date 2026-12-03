@@ -142,6 +142,7 @@ export interface BrokeTrace {
   eventList: GeneratedEvent[];
   outputEvents: OutputEvent[];
   violation: Violation;
+  serialRecord?: ReadonlyArray<{ byte: number; cycle: number }>;
 }
 
 export type Verdict =
@@ -164,6 +165,8 @@ export interface RunResult {
   endCycle: number;
   /** At most one per unmodelled peripheral, ascending cycle. Present only when non-empty. */
   peripheralUses?: PeripheralDiagnostic[];
+  /** Bytes transmitted via USART0, filtered to cycle <= endCycle. Present only when non-empty. */
+  serialRecord?: ReadonlyArray<{ byte: number; cycle: number }>;
 }
 
 export interface CampaignResult {

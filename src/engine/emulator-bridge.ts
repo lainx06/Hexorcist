@@ -17,6 +17,8 @@ import {
   timer2Config,
   AVRADC,
   adcConfig,
+  AVRUSART,
+  usart0Config,
 } from 'avr8js';
 
 import { hexToProgMem } from './hex-parser.js';
@@ -107,6 +109,7 @@ export interface EmulatorBridgeInterface {
   supports(capability: string): true | BridgeError;
   readonly clockHz: number;
   readonly cycleCount: number;
+  readonly serialRecord: ReadonlyArray<{ byte: number; cycle: number }>;
 }
 
 // â”€â”€ EmulatorBridge â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -142,6 +145,12 @@ export class EmulatorBridge implements EmulatorBridgeInterface {
   _pendingDiagnostics: Diagnostic[] = [];
   // Unmodelled-peripheral uses, earliest per peripheral (step 11d).
   readonly _peripherals: PeripheralRecorder = new PeripheralRecorder();
+  // Bytes transmitted via USART0 during the current run.
+  _serialRecord: Array<{ byte: number; cycle: number }> = [];
+
+  get serialRecord(): ReadonlyArray<{ byte: number; cycle: number }> {
+    return this._serialRecord;
+  }
 
   private constructor(
     cpu: CPU,
@@ -154,6 +163,7 @@ export class EmulatorBridge implements EmulatorBridgeInterface {
     clockHz: number,
     extState: Array<'released' | 0 | 1>,
     outPins: ReadonlyArray<OutPin>,
+    serialRecord: Array<{ byte: number; cycle: number }>,
   ) {
     this._extState = extState;
     this._outPins = outPins;
@@ -165,6 +175,7 @@ export class EmulatorBridge implements EmulatorBridgeInterface {
     this._adc = adc;
     this._initialSnapshot = initialSnapshot;
     this.clockHz = clockHz;
+    this._serialRecord = serialRecord;
   }
 
   // â”€â”€ Factory â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -245,6 +256,7 @@ export class EmulatorBridge implements EmulatorBridgeInterface {
     }
 
     // 6. Construct Timers (self-register via cpu.addClockEvent(); no reference retained)
+    const clockHz = fixture.clockHz ?? 16_000_000;
     new AVRTimer(cpu, timer0Config);
     new AVRTimer(cpu, timer1Config);
     new AVRTimer(cpu, timer2Config);
@@ -269,6 +281,20 @@ export class EmulatorBridge implements EmulatorBridgeInterface {
         });
       };
     }
+
+    // 6c. USART0. Transmit-only: onByteTransmit fires at the write cycle, cyclesPerChar
+    //     cycles before the transmit buffer becomes free again. Record each byte with
+    //     the cycle at which it finishes sending (write cycle + cyclesPerChar). The
+    //     serial record array is shared with the bridge instance created in step 10;
+    //     cpu.addClockEvent is not patched — AVRUSART manages its own timing internally.
+    //     cyclesPerChar is declared private in the avr8js typings but is a plain getter;
+    //     the cast to unknown then to the accessor type bypasses the access check.
+    const serialRecord: Array<{ byte: number; cycle: number }> = [];
+    const usart = new AVRUSART(cpu, usart0Config, clockHz);
+    usart.onByteTransmit = (value: number): void => {
+      const cpc = (usart as unknown as { cyclesPerChar: number }).cyclesPerChar;
+      serialRecord.push({ byte: value, cycle: cpu.cycles + cpc });
+    };
 
     // 7. Build port lookup map
     const portMap = new Map<'B' | 'C' | 'D', AVRIOPort>([
@@ -301,9 +327,8 @@ export class EmulatorBridge implements EmulatorBridgeInterface {
     }
 
     // 10. Return bridge instance
-    const clockHz = fixture.clockHz ?? 16_000_000;
     const bridge = new EmulatorBridge(
-      cpu, portMap, fixture, pinShadow, sortedInputs, adc, initialSnapshot, clockHz, extState, Object.freeze(outPins),
+      cpu, portMap, fixture, pinShadow, sortedInputs, adc, initialSnapshot, clockHz, extState, Object.freeze(outPins), serialRecord,
     );
 
     // 11. Track DDR/PORT changes. Listeners are additive, so no existing hook is displaced.
@@ -588,6 +613,7 @@ export class EmulatorBridge implements EmulatorBridgeInterface {
       'timer1',
       'timer2',
       'adc',
+      'usart',
     ]);
     if (wired.has(capability)) return true;
     return {

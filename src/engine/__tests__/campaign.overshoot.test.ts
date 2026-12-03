@@ -43,6 +43,9 @@ function overshootFactory(real: { current: EmulatorBridgeInterface | null }): Br
       get cycleCount() {
         return b.cycleCount;
       },
+      get serialRecord() {
+        return b.serialRecord;
+      },
     };
   };
 }

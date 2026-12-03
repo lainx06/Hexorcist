@@ -1,6 +1,8 @@
 // runCheck: one campaign job, then reduction and replay only when the verdict is BROKE.
 // No clock, no random source, no network. The jobs are the same functions the page's worker calls.
 import { REASON_MAX_LENGTH } from "../src/engine/verdict";
+import { serialTextAt } from "../src/engine/serial-render";
+import type { SerialEntry } from "../src/engine/serial-render";
 import type { ReducerResult } from "../src/engine/reducer/types";
 import type { Verdict } from "../src/engine/types";
 import * as host from "../src/ui/app/worker/host";
@@ -29,6 +31,8 @@ export interface CheckRun {
   campaign: CompactCampaignResult;
   reduction?: ReducerResult;
   replay?: Extract<ReplayJobResult, { ok: true }>;
+  /** Serial bytes from the last campaign run, present only when at least one byte was transmitted. */
+  lastRunSerialRecord?: ReadonlyArray<{ byte: number; cycle: number }>;
 }
 
 export type CheckOutcome = { ok: true; result: CheckRun } | { ok: false; job: JobName; error: JobError };
@@ -55,7 +59,7 @@ export function runCheck(input: CheckInput, jobs: Jobs = hostJobs): CheckOutcome
   }
   if (!campaign.ok) return { ok: false, job: "campaign", error: campaign.error };
   const verdict = campaign.result.verdict;
-  if (verdict.verdict !== "BROKE") return { ok: true, result: { verdict, campaign: campaign.result } };
+  if (verdict.verdict !== "BROKE") return { ok: true, result: { verdict, campaign: campaign.result, lastRunSerialRecord: campaign.lastRunSerialRecord } };
 
   let reduction: ReturnType<Jobs["runReductionJob"]>;
   try {
@@ -115,6 +119,19 @@ function peripheralIds(run: CheckRun): string[] {
 }
 
 /**
+ * Returns serial-related JSON fields when the record is non-empty, otherwise an empty object.
+ * `serialByteCount` is the number of bytes transmitted; `serialTail` is the last 200 characters
+ * of the rendered serial text.
+ */
+function serialFields(record: ReadonlyArray<SerialEntry> | undefined): Record<string, never> | { serialByteCount: number; serialTail: string } {
+  if (record === undefined || record.length === 0) return {};
+  return {
+    serialByteCount: record.length,
+    serialTail: serialTextAt(record, Infinity).slice(-200),
+  };
+}
+
+/**
  * The Result_Object as text. Keys are written in the design's fixed order by object literals,
  * so no sorting step is needed. UTF-8 text, LF only, one trailing LF, no time, path, host or duration.
  */
@@ -139,9 +156,10 @@ export function toJson(input: CheckInput, outcome: Ok, toolVersion: string): str
       violation: { rule: verdict.trace.violation.rule, cycle: verdict.trace.violation.cycle },
       reducedList: reduction?.reducedList ?? [],
       outputEdges: replay?.outputEdges ?? [],
+      ...serialFields(replay?.serialRecord),
     };
   } else if (verdict.verdict === "HELD") {
-    obj = { ...head, n: verdict.runs, text: verdict.text };
+    obj = { ...head, n: verdict.runs, text: verdict.text, ...serialFields(outcome.result.lastRunSerialRecord) };
   } else {
     obj = {
       ...head,

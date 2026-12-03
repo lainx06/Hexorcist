@@ -19,14 +19,14 @@ The GIF in the README and the demo video were made outside Kiro, from recordings
 ## At a glance
 | Kiro feature | What the repository has | Where |
 |---|---|---|
-| Specs | 17 spec folders | [`.kiro/specs/`](../.kiro/specs/) |
+| Specs | 18 spec folders | [`.kiro/specs/`](../.kiro/specs/) |
 | Steering | 5 files, all `inclusion: always` | [`.kiro/steering/`](../.kiro/steering/) |
 | Hooks | 5 hook files on 4 triggers | [`.kiro/hooks/`](../.kiro/hooks/) |
 | Custom agent | `rule-skeptic`, read-only | [`.kiro/agents/rule-skeptic.md`](../.kiro/agents/rule-skeptic.md) |
 | Power and MCP | `hexorcist` power with a stdio MCP server and one skill | [`power/hexorcist/`](../power/hexorcist/), [`mcp/`](../mcp/) |
 | Benchmark | Sketches from AI chat tools, checked with the runner | [`exorcism-demo/benchmark/`](../exorcism-demo/benchmark/README.md) |
 ## Specs
-Every spec folder has `design.md` and `tasks.md`. Fifteen have `requirements.md` and two, the bugfix specs, have `bugfix.md` instead. Sixteen have a `.config.kiro` file that names the spec type (feature or bugfix) and the workflow. Twelve have a `tasks.meta.json` that records, for each task, an execution id, a chat session id and a timestamp.
+Every spec folder has `design.md` and `tasks.md`. Fifteen have `requirements.md` and two, the bugfix specs, have `bugfix.md` instead. Seventeen have a `.config.kiro` file that names the spec type (feature or bugfix) and the workflow. Twelve have a `tasks.meta.json` that records, for each task, an execution id, a chat session id and a timestamp.
 | Spec | What it is |
 |---|---|
 | `emulator-bridge` | The only module that imports avr8js. Loads a HEX, runs it at 16 MHz, turns pin changes into cycle-stamped events, applies input events at exact cycles. |
@@ -43,6 +43,7 @@ Every spec folder has `design.md` and `tasks.md`. Fifteen have `requirements.md`
 | `upload-samples` | Small web-app additions. All 45 task lines are ticked; none are unticked. |
 | `exorcism-fix` | One task: edit `exorcism-demo/sketch/sketch.ino` until the check says HELD. The commit message for `6d68c45` says the done-guard hook blocked task completion until the check was re-run. That done-guard run used the earlier hook scripts, which were removed in `5d54110` and rebuilt by Kiro in `6a081de`. The done-guard run shown in the demo video was recorded Nov 24, about 22:00 (UTC-5), after commit `a3c6c39`, so it used the rebuilt hooks. Its task record was committed Nov 25 in `01c780b`. |
 | `benchmark-tools` | The benchmark scripts and README. All 37 task lines are ticked; none are unticked. |
+| `serial-output` | Wires AVRUSART for USART0 transmit-only, removes USART0 from the unmodelled table (15 entries remain), adds two serial-lag fixtures, extends the CLI and MCP result objects with optional serial fields, adds a Serial Output panel to the replay view, and updates all dependent tests and documentation. |
 `upload-samples/requirements.md` names one allowed test change (the expected text in Property 21 of `tests/ui/plain-story.property.test.ts`, for spans under 8000 cycles only), and says acceptance tests written by the user must not be changed, weakened or deleted to make them pass.
 The `headless-runner` plan says its property tests use fast-check, with at least 100 iterations each, tagged like `Feature: headless-runner, Property N: <title>`. Tests are evidence, not proof.
 ## Steering

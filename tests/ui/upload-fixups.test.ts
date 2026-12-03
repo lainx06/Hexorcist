@@ -97,9 +97,9 @@ describe("P5: no red errors before the visitor acts", () => {
 });
 
 describe("P7: the Plain_View not-modelled list", () => {
-  it("names six parts from the engine table and counts the rest", () => {
-    const named = ["USART0", "SPI", "TWI", "EEPROM", "WDT", "AC"].map((id) => UNMODELLED_PERIPHERALS.find((r) => r.id === id)?.plainName);
-    expect(notModelledPlain()).toEqual([...named, CAPABILITY_COPY.registersLine(UNMODELLED_PERIPHERALS.length - 6)]);
+  it("names five parts from the engine table and counts the rest", () => {
+    const named = ["SPI", "TWI", "EEPROM", "WDT", "AC"].map((id) => UNMODELLED_PERIPHERALS.find((r) => r.id === id)?.plainName);
+    expect(notModelledPlain()).toEqual([...named, CAPABILITY_COPY.registersLine(UNMODELLED_PERIPHERALS.length - 5)]);
     expect(notModelledPlain().at(-1)).toBe("and 10 low-level registers");
   });
 });

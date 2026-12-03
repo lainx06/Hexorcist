@@ -1,0 +1,46 @@
+{
+  "toolVersion": "0.0.0",
+  "verdict": "BROKE",
+  "seed": 20261103,
+  "runs": 24,
+  "gremlins": [
+    "stuck"
+  ],
+  "rules": [
+    "HEARTBEAT is 0 must never last 600 ms or longer.",
+    "HEARTBEAT is 1 must never last 600 ms or longer."
+  ],
+  "try": 2,
+  "movesBefore": 2,
+  "movesAfter": 1,
+  "fingerprint": "19827a4e0a7ad440",
+  "violation": {
+    "rule": "HEARTBEAT is 1 must never last 600 ms or longer.",
+    "cycle": 12811661
+  },
+  "reducedList": [
+    {
+      "signal": "PULSE",
+      "value": 0,
+      "cycle": 4733733,
+      "gremlinId": "stuck"
+    }
+  ],
+  "outputEdges": [
+    {
+      "signal": "HEARTBEAT",
+      "value": "input",
+      "cycle": 0
+    },
+    {
+      "signal": "HEARTBEAT",
+      "value": 0,
+      "cycle": 260
+    },
+    {
+      "signal": "HEARTBEAT",
+      "value": 1,
+      "cycle": 3211661
+    }
+  ]
+}

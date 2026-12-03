@@ -119,6 +119,8 @@ export interface ReplayDoneMsg {
   outputEdges: OutputEvent[];
   reachedEnd: number;
   fingerprint: string;
+  /** Bytes transmitted via USART0 during the replay. Present only when non-empty. */
+  serialRecord?: ReadonlyArray<{ byte: number; cycle: number }>;
 }
 
 export interface JobErrorMsg {

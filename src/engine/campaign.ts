@@ -11,6 +11,7 @@ import { buildEventList } from "./event-list";
 import type { GeneratedEvent } from "./event-list";
 import type { GremlinSpec } from "./gremlins/catalogue";
 import { checkPlanInput, planTarget } from "./step-plan";
+import { filterSerial } from "./serial-render";
 import { computeVerdict } from "./verdict";
 import type {
   AdvanceResult,
@@ -169,6 +170,8 @@ export interface RunPathResult {
   endCycle: number;
   /** Unmodelled-peripheral uses, ascending cycle. Present only when non-empty. */
   peripheralUses?: PeripheralDiagnostic[];
+  /** Bytes transmitted via USART0, filtered to cycle <= endCycle. Present only when non-empty. */
+  serialRecord?: ReadonlyArray<{ byte: number; cycle: number }>;
 }
 
 /**
@@ -272,6 +275,8 @@ export function runEventList(
 
   const out: RunPathResult = { appliedInputs, outputEvents, diagnostics, cannotCheck, violation, endCycle: bridge.cycleCount };
   if (peripheralUses.length > 0) out.peripheralUses = peripheralUses;
+  const filtered = filterSerial(bridge.serialRecord, bridge.cycleCount);
+  if (filtered.length > 0) out.serialRecord = filtered;
   return out;
 }
 
@@ -301,6 +306,7 @@ export function runOne(cfg: RunConfig, runIndex: number): RunResult | EngineErro
     violation: path.violation,
     endCycle: path.endCycle,
     ...(path.peripheralUses === undefined ? {} : { peripheralUses: path.peripheralUses.map((d) => ({ ...d })) }),
+    ...(path.serialRecord === undefined ? {} : { serialRecord: path.serialRecord }),
   };
 }
 

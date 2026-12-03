@@ -314,6 +314,30 @@ export function mountApp(root: HTMLElement): void {
       ctl.setTexts(upload.fields.runs, upload.fields.seed);
       afterUploadEdit();
     },
+    onSerialLagSample: () => {
+      if (lockedNow()) return;
+      const r = U.loadSerialLagSample(upload);
+      if (!r.ok) {
+        showError(UPLOAD_COPY.sampleLoadError);
+        return;
+      }
+      upload = r.state;
+      setup.rules.setText(upload.ruleText);
+      ctl.setTexts(upload.fields.runs, upload.fields.seed);
+      afterUploadEdit();
+    },
+    onSerialLagFixedSample: () => {
+      if (lockedNow()) return;
+      const r = U.loadSerialLagFixedSample(upload);
+      if (!r.ok) {
+        showError(UPLOAD_COPY.sampleLoadError);
+        return;
+      }
+      upload = r.state;
+      setup.rules.setText(upload.ruleText);
+      ctl.setTexts(upload.fields.runs, upload.fields.seed);
+      afterUploadEdit();
+    },
     onDownloadSample: () => {
       for (const f of sampleDownloads()) offerDownload(f.name, f.text, f.type);
     },
@@ -749,6 +773,7 @@ export function mountApp(root: HTMLElement): void {
     timeline.show(null);
     paintToggle();
     renderAside();
+    stage.setSerialRecord([]);
   };
 
   /** The stage goes back to idle (Requirement 3.1) and the setup opens. */
@@ -897,6 +922,7 @@ export function mountApp(root: HTMLElement): void {
     const plan = buildPlan(cycles, rv.cycle);
     const edges = (red.display ?? red.replay).outputEdges;
     shownBroke = { edges, v: rv.cycle, plan };
+    stage.setSerialRecord(red.replay.serialRecord ?? []);
     stage.showBroke({
       edges,
       events: res.reducedList,
@@ -948,6 +974,7 @@ export function mountApp(root: HTMLElement): void {
       return;
     }
     const plan = heldPlan(events, r.replay.reachedEnd);
+    stage.setSerialRecord(r.replay.serialRecord ?? []);
     stage.showHeld(
       {
         edges: r.replay.outputEdges,
